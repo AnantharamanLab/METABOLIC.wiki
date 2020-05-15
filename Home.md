@@ -21,3 +21,7 @@ If you are using this program, please consider citing our preprint, available on
 ```
     Zhou Z, Tran P, Liu Y, Kieft K, Anantharaman K. "METABOLIC: A scalable high-throughput metabolic and biogeochemical functional trait profiler based on microbial genomes" (2019). BioRxiv doi: https://doi.org/10.1101/761643
 ```
+
+## Software work flow 
+
+<img src="https://github.com/AnantharamanLab/METABOLIC/blob/master/Software_work_flow.jpg" width="75%">
