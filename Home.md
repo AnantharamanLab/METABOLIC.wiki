@@ -24,4 +24,4 @@ If you are using this program, please consider citing our preprint, available on
 
 ## Software work flow 
 
-https://github.com/AnantharamanLab/METABOLIC/blob/master/METABOLICWorkflow.png
+![](https://github.com/AnantharamanLab/METABOLIC/blob/master/METABOLICWorkflow.png)
