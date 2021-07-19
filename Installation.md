@@ -1,4 +1,20 @@
 ## <a name="System_requirement"></a> System requirement:
+**System Memory Requirements:**  
+- Due to requirements of some of this program's dependencies, it is highly recommended that METABOLIC-C is run on a system containing at least 100 Gb of memory.
+- METABOLIC-G is not as demanding as METABOLIC-C and requires significantly less memory to run.
+
+**System Storage Requirements:**
+
+If you are planning to use only METABOLIC-G, you don't need to install GTDB-tk.
+
+|Necessary Databases|Approximate System Storage Required|
+|---|---|
+|METABOLIC program with unzipped files|7.69 Gb (including HMM database)|
+|GTDB-Tk Reference Data|28 Gb|
+
+
+
+
 
 1. Go to where you want the program to be and clone the github repository or click the green buttom "download ZIP" folder, and unzip. The perl and R scripts and dependent databases should be kept in the same directory.
 
