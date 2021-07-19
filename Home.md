@@ -8,7 +8,7 @@ Welcome to the METABOLIC wiki! This wiki page is in progress. Please refer to th
 * [Citation](#Citation) - How to cite us?
 
 # Installation
-* [Installation](https://github.com/AnantharamanLab/METABOLIC/wiki/Installation) - how to install this software?
+* [System requirement](https://github.com/AnantharamanLab/METABOLIC/wiki/Installation#System_requirement) - what's the system requirement to install METABOLIC?
 
 
 ## <a name="About"></a> About:
