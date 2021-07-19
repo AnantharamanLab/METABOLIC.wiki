@@ -11,13 +11,11 @@ If you are planning to use only METABOLIC-G, you don't need to install GTDB-tk.
 |---|---|
 |METABOLIC program with unzipped files|7.69 Gb (including HMM database)|
 |GTDB-Tk Reference Data|28 Gb|
-
-
-
-
-
+<br/>
+<br/>
 
 ## <a name="Dependencies_overview"></a> Dependencies overview:
+**Programs required:**
 1. **[Perl](https://www.perl.org) (>= v5.010)**
 2. **[HMMER](http://hmmer.org/) (>= v3.1b2)**
 3. **[Prodigal](https://github.com/hyattpd/Prodigal) (>= v2.6.3)**
@@ -30,10 +28,9 @@ If you are planning to use only METABOLIC-G, you don't need to install GTDB-tk.
 10. **[Bowtie 2](https://github.com/BenLangmead/bowtie2)** (only for METABOLIG-C)
 11. **[GTDB-Tk](https://ecogenomics.github.io/GTDBTk/)** (only for METABOLIG-C)
 
-Each of these programs should be in the PATH so that they can be accessed regardless of location.
-
-## <a name="dependencies_detailed"></a> Perl and R Dependencies Detailed Instructions:
-
+Each of these programs should be in the PATH so that they can be accessed regardless of location.   
+<br/>
+**Perl and R Dependencies Detailed Instructions:**<br />
 **Perl Modules:**<br />
 &emsp;&emsp;To install, use the cpan shell by entering "perl -MCPAN -e shell cpan" and then entering<br />
 &emsp;&emsp;"install [Module Name]", or install by using "cpan -i [Module Name]", or by entering<br />
@@ -61,7 +58,7 @@ cpanm Data::Dumper
 &emsp;&emsp;&emsp;&emsp;10. *File::Spec*<br />
 &emsp;&emsp;&emsp;&emsp;11. *File::Basename*<br />
 &emsp;&emsp;&emsp;&emsp;12. *Parallel::ForkManager*<br />
-
+<br/>
 **R Packages:**  
 &emsp;&emsp;To install, open the R command line interface by entering "R" into the command line, and then enter<br />
 &emsp;&emsp;"install.packages("[Package Name]")".<br />
@@ -93,8 +90,10 @@ q()
 &emsp;&emsp;&emsp;&emsp;19. *openxlsx* **(v4.1.4)**<br />
 
 **To ensure efficient and successful installation of METABOLIC, make sure that all dependencies are properly installed prior to download of the METABOLIC software.**
-
-## <a name="install_instructions"></a> Installation Instructions:
+<br />
+<br />
+<br />
+## <a name="Install_instructions"></a> Installation instructions:
 
 1. Go to where you want the program to be and clone the github repository by using the following command:  
 ```
