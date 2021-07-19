@@ -12,7 +12,7 @@ If you are planning to use only METABOLIC-G, you don't need to install GTDB-tk.
 |METABOLIC program with unzipped files|7.69 Gb (including HMM database)|
 |GTDB-Tk Reference Data|28 Gb|
 
-## <a name="dependencies_overview"></a> Dependencies Overview:
+## <a name="Dependencies_overview"></a> Dependencies overview:
 1. **[Perl](https://www.perl.org) (>= v5.010)**
 2. **[HMMER](http://hmmer.org/) (>= v3.1b2)**
 3. **[Prodigal](https://github.com/hyattpd/Prodigal) (>= v2.6.3)**
