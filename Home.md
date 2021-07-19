@@ -7,6 +7,9 @@ Welcome to the METABOLIC wiki! This wiki page is in progress. Please refer to th
 * [Contact](#Contact) - How to contact us?
 * [Citation](#Citation) - How to cite us?
 
+***
+* [Installation](https://github.com/AnantharamanLab/METABOLIC/wiki/Installation) - how to install this software?
+
 
 ## <a name="About"></a> About:
 **MET**abolic **A**nd **B**ioge**O**chemistry ana**L**yses **I**n mi**C**robes  
