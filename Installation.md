@@ -12,7 +12,102 @@ If you are planning to use only METABOLIC-G, you don't need to install GTDB-tk.
 |METABOLIC program with unzipped files|7.69 Gb (including HMM database)|
 |GTDB-Tk Reference Data|28 Gb|
 
+## <a name="dependencies_overview"></a> Dependencies Overview:
+1. **[Perl](https://www.perl.org) (>= v5.010)**
+2. **[HMMER](http://hmmer.org/) (>= v3.1b2)**
+3. **[Prodigal](https://github.com/hyattpd/Prodigal) (>= v2.6.3)**
+4. **[Sambamba](https://github.com/biod/sambamba) (>= v0.7.0)** (only for METABOLIG-C)
+5. **[BAMtools](http://github.org/pezmaster31/bamtools) (>= v2.4.0)** (only for METABOLIG-C)
+6. **[CoverM](https://github.com/wwood/CoverM)** (only for METABOLIG-C)
+7. **[R](https://www.r-project.org/) (>= 3.6.0)**
+8. **[Diamond](https://github.com/bbuchfink/diamond)**
+9. **[Samtools](https://www.htslib.org)** (only for METABOLIG-C)
+10. **[Bowtie 2](https://github.com/BenLangmead/bowtie2)** (only for METABOLIG-C)
+11. **[GTDB-Tk](https://ecogenomics.github.io/GTDBTk/)** (only for METABOLIG-C)
 
+Each of these programs should be in the PATH so that they can be accessed regardless of location.
+
+## <a name="dependencies_detailed"></a> Perl and R Dependencies Detailed Instructions:
+
+**Perl Modules:**<br />
+&emsp;&emsp;To install, use the cpan shell by entering "perl -MCPAN -e shell cpan" and then entering<br />
+&emsp;&emsp;"install [Module Name]", or install by using "cpan -i [Module Name]", or by entering<br />
+&emsp;&emsp;"cpanm [Module Name]".<br />
+```
+Example 1:
+perl -MCPAN -e shell cpan
+install Data::Dumper
+
+Example 2:
+cpan -i Data::Dumper
+
+Example 3:
+cpanm Data::Dumper
+```
+&emsp;&emsp;&emsp;&emsp;1. *Data::Dumper*<br />
+&emsp;&emsp;&emsp;&emsp;2. *POSIX*<br />
+&emsp;&emsp;&emsp;&emsp;3. *Getopt::Long*<br />
+&emsp;&emsp;&emsp;&emsp;4. *Statistics::Descriptive*<br />
+&emsp;&emsp;&emsp;&emsp;5. *Array::Split*<br />
+&emsp;&emsp;&emsp;&emsp;6. *Bio::SeqIO*<br />
+&emsp;&emsp;&emsp;&emsp;7. *Bio::Perl*<br />
+&emsp;&emsp;&emsp;&emsp;8. *Bio::Tools::CodonTable*<br />
+&emsp;&emsp;&emsp;&emsp;9. *Carp*<br />
+&emsp;&emsp;&emsp;&emsp;10. *File::Spec*<br />
+&emsp;&emsp;&emsp;&emsp;11. *File::Basename*<br />
+&emsp;&emsp;&emsp;&emsp;12. *Parallel::ForkManager*<br />
+
+**R Packages:**  
+&emsp;&emsp;To install, open the R command line interface by entering "R" into the command line, and then enter<br />
+&emsp;&emsp;"install.packages("[Package Name]")".<br />
+
+```
+Example:
+R
+install.packages("diagram")
+q()
+```
+
+&emsp;&emsp;&emsp;&emsp;1. *diagram* **(v1.6.4)**<br />
+&emsp;&emsp;&emsp;&emsp;2. *forcats* **(v0.5.0)**<br />
+&emsp;&emsp;&emsp;&emsp;3. *digest* **(v0.6.25)**<br />
+&emsp;&emsp;&emsp;&emsp;4. *htmltools* **(v0.4.0)**<br />
+&emsp;&emsp;&emsp;&emsp;5. *rmarkdown* **(v2.1)**<br />
+&emsp;&emsp;&emsp;&emsp;6. *reprex* **(v0.3.0)**<br />
+&emsp;&emsp;&emsp;&emsp;7. *tidyverse* **(v1.3.0)**<br />
+&emsp;&emsp;&emsp;&emsp;8. *ggthemes* **(v4.2.0)**<br />
+&emsp;&emsp;&emsp;&emsp;9. *ggalluvial* **(v0.11.3)**<br />
+&emsp;&emsp;&emsp;&emsp;10. *reshape2* **(v1.4.3)**<br />
+&emsp;&emsp;&emsp;&emsp;11. *ggraph* **(v2.0.2)**<br />
+&emsp;&emsp;&emsp;&emsp;12. *pdftools* **(v2.3)**<br />
+&emsp;&emsp;&emsp;&emsp;13. *igraph* **(v1.2.5)**<br />
+&emsp;&emsp;&emsp;&emsp;15. *tidygraph* **(v1.1.2)**<br />
+&emsp;&emsp;&emsp;&emsp;16. *stringr* **(v1.4.0)**<br />
+&emsp;&emsp;&emsp;&emsp;17. *plyr* **(v1.8.6)**<br />
+&emsp;&emsp;&emsp;&emsp;18. *dplyr* **(v0.8.5)**<br />
+&emsp;&emsp;&emsp;&emsp;19. *openxlsx* **(v4.1.4)**<br />
+
+**To ensure efficient and successful installation of METABOLIC, make sure that all dependencies are properly installed prior to download of the METABOLIC software.**
+
+## <a name="install_instructions"></a> Installation Instructions:
+
+1. Go to where you want the program to be and clone the github repository by using the following command:  
+```
+git clone https://github.com/AnantharamanLab/METABOLIC.git
+```
+&emsp;&emsp;or click the green button "download ZIP" folder at the top of the github and unzip the downloaded file.   
+&emsp;&emsp;The perl and R scripts and dependent databases should be kept in the same directory.  
+
+*NOTE: Before following the next step, make sure your working directory is the directory that was created by the METABOLIC download, that is, the directory containing the main scripts for METABOLIC (METABOLIC-G.pl, METABOLIC-C.pl, etc.).*
+
+#### <a name="quick_install"></a> Quick Installation:
+
+We provide a "run_to_setup.sh" script along with the data downloaded from the GitHub for easy setup of dependent databases. This can be run by using the following command:  
+
+```
+sh run_to_setup.sh
+```
+**Notice**: The last three lines in "run_to_setup.sh" were used to download "METABOLIC_test_files.tgz" from google drive. It requires gdown. gdown can be simply installed by calling "pip install gdown". Please also refer to **[gdown](https://github.com/wkentaro/gdown)**.  
 
 
 
