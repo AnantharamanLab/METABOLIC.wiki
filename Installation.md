@@ -7,15 +7,16 @@
 
 If you are planning to use only METABOLIC-G, you don't need to install GTDB-tk.
 
-|Necessary Databases|Approximate System Storage Required|
-|---|---|
-|METABOLIC program with unzipped files|7.69 Gb (including HMM database)|
-|GTDB-Tk Reference Data|28 Gb|
+| Necessary Databases                   | Approximate System Storage Required |
+| ------------------------------------- | ----------------------------------- |
+| METABOLIC program with unzipped files | 7.69 Gb (including HMM database)    |
+| GTDB-Tk Reference Data                | 28 Gb                               |
 <br/>
 <br/>
 
 ## <a name="Dependencies_overview"></a> Dependencies overview:
 **Programs required:**
+
 1. **[Perl](https://www.perl.org) (>= v5.010)**
 2. **[HMMER](http://hmmer.org/) (>= v3.1b2)**
 3. **[Prodigal](https://github.com/hyattpd/Prodigal) (>= v2.6.3)**
@@ -29,13 +30,14 @@ If you are planning to use only METABOLIC-G, you don't need to install GTDB-tk.
 11. **[GTDB-Tk](https://ecogenomics.github.io/GTDBTk/)** (only for METABOLIG-C)
 12. **[gdown](https://github.com/wkentaro/gdown)** (for downloading METABOLIC_test_files.tgz)
 
-Each of these programs should be in the PATH so that they can be accessed regardless of location.   
+Each of these programs should be in the PATH so that they can be accessed regardless of location. 
 <br/>
 **Perl and R Dependencies Detailed Instructions:**<br />
 **Perl Modules:**<br />
 &emsp;&emsp;To install, use the cpan shell by entering "perl -MCPAN -e shell cpan" and then entering<br />
 &emsp;&emsp;"install [Module Name]", or install by using "cpan -i [Module Name]", or by entering<br />
 &emsp;&emsp;"cpanm [Module Name]".<br />
+
 ```
 Example 1:
 perl -MCPAN -e shell cpan
@@ -103,82 +105,24 @@ git clone https://github.com/AnantharamanLab/METABOLIC.git
 &emsp;&emsp;or click the green button "download ZIP" folder at the top of the github and unzip the downloaded file.   
 &emsp;&emsp;The perl and R scripts and dependent databases should be kept in the same directory.  
 
-*NOTE: Before following the next step, make sure your working directory is the directory that was created by the METABOLIC download, that is, the directory containing the main scripts for METABOLIC (METABOLIC-G.pl, METABOLIC-C.pl, etc.).*
+​		*NOTE: Before following the next step, make sure your working directory is the directory that was created by 				the METABOLIC download, that is, the directory containing the main scripts for METABOLIC (METABOLIC-				G.pl, METABOLIC-C.pl, etc.).*
 
-#### <a name="quick_install"></a> Quick Installation:
+***NOTE: We created a script for easily setting up dependent databases (step 2-8)***
 
 We provide a "run_to_setup.sh" script along with the data downloaded from the GitHub for easy setup of dependent databases. This can be run by using the following command:  
 
 ```
-sh run_to_setup.sh
-```
-**Notice**: The last three lines in "run_to_setup.sh" were used to download "METABOLIC_test_files.tgz" from google drive. It requires gdown. gdown can be simply installed by calling "pip install gdown". Please also refer to **[gdown](https://github.com/wkentaro/gdown)**.  
-
-
-
-1. Go to where you want the program to be and clone the github repository or click the green buttom "download ZIP" folder, and unzip. The perl and R scripts and dependent databases should be kept in the same directory.
-
-```
-    git clone https://github.com/AnantharamanLab/METABOLIC.git
+bash run_to_setup.sh
 ```
 
-2. METABOLIC requires the following programs to be added to your system path:  
-
-    2.1. Perl (>= v5.010)  
-      ```
-      Perl modules:
-      (to install, use: "perl -MCPAN -e shell cpan" or "cpan -i Data::Dumper"; to check if present, use "perldoc -l Data::Dumper")    
-         use Data::Dumper;    
-         use POSIX qw(strftime);    
-         use Excel::Writer::XLSX;    
-         use Getopt::Long;    
-         use Statistics::Descriptive;  
-         use Array::Split qw(split_by split_into);
-         use Bio::SeqIO;
-         use Bio::Perl;
-         use Bio::Tools::CodonTable;
-         use Carp;
-     ```    
-    2.2. [HMMER](http://hmmer.org/) (>= v3.1b2)   
-    2.3. [Prodigal](https://github.com/hyattpd/Prodigal) (>= v2.6.3)        
-    &emsp;Remarks: executable must be named prodigal and not prodigal.linux  
-    2.4. [Sambamba](https://github.com/biod/sambamba) (>= v0.7.0)  
-    2.5. [BAMtools](https://github.com/pezmaster31/bamtools/wiki) (>= v2.4.0)   
-    2.6. [CoverM](https://github.com/wwood/CoverM)  
-    2.7. [R](https://www.r-project.org/) (>= 3.6.0)  
-        &emsp;Installing required R packages using Rscript:  
-        &emsp;Copy and paste the following command into your terminal window (may require super user permissions to run):  
-  
-```
-    Rscript -e 'install.packages("diagram", repos = "http://cran.us.r-project.org")'    
-    Rscript -e 'install.packages("forcats", repos = "http://cran.us.r-project.org")'    
-    Rscript -e 'install.packages("digest", repos = "http://cran.us.r-project.org")'    
-    Rscript -e 'install.packages("htmltools", repos = "http://cran.us.r-project.org")'    
-    Rscript -e 'install.packages("rmarkdown", repos = "http://cran.us.r-project.org")'    
-    Rscript -e 'install.packages("reprex", repos = "http://cran.us.r-project.org")'    
-    Rscript -e 'install.packages("tidyverse", repos = "http://cran.us.r-project.org")'    
-    Rscript -e 'install.packages("stringi", repos = "http://cran.us.r-project.org")'    
-    Rscript -e 'install.packages("ggthemes", repos = "http://cran.us.r-project.org")'    
-    Rscript -e 'install.packages("ggalluvial", repos = "http://cran.us.r-project.org")'    
-    Rscript -e 'install.packages("reshape2", repos = "http://cran.us.r-project.org")'    
-    Rscript -e 'install.packages("ggraph", repos = "http://cran.us.r-project.org")'    
-```    
+Once you've run the bash script, it is not necessary to run Step 2-8 described below.
 
 
-   &emsp;&emsp;You can follow the install instructions of each program, or you could also    
-   &emsp;&emsp;install them via Conda and add them to your system path:  
-   &emsp;&emsp;Link: <https://anaconda.org>    
-   
-***NOTE: We created a script for easily setting up dependent databases (step 3-9)***
 
-`bash run_set_up.sh`
+2. METABOLIC requires the KofamKOALA hmm and METABOLIC hmm databases   
+   [KofamKOALA website](https://www.genome.jp/tools/kofamkoala/)
 
-Once you've run the bash script, it is not necessary to run Step 3-9 described below.
-  
-3. METABOLIC requires the KofamKOALA hmm and METABOLIC hmm databases   
-  [KofamKOALA website](https://www.genome.jp/tools/kofamkoala/)
-  
-   3.1. Download KofamKOALA hmm database files: 
+   2.1. Download KofamKOALA hmm database files: 
 
 ```
     mkdir kofam_database  
@@ -193,27 +137,30 @@ Once you've run the bash script, it is not necessary to run Step 3-9 described b
     perl batch_hmmpress.pl  
 ```
 
-   &emsp; &emsp;3.2. The METABOLIC hmm database in "METABOLIC_hmm_db.tgz" contains custom hmm files, self-parsed Pfam and TIRGfam files. It needs to be decompressed to the folder "METABOLIC_hmm_db" and stays in the same directory of KofamKOALA hmm database and scripts.  
+   &emsp;2.2. The METABOLIC hmm database in "METABOLIC_hmm_db.tgz" contains custom hmm files, self-parsed Pfam and TIRGfam files. It needs to be decompressed to the folder "METABOLIC_hmm_db" and stays in the same directory of KofamKOALA hmm database and scripts.  
 
 ```
   tar zxvf METABOLIC_hmm_db.tgz
 ```
-  
-4. METABOLIC uses the "METABOLIC_template_and_database" which contains the hmm result table and KEGG database information.  
-Decompress the METABOLIC_template_and_database.tgz to the folder "METABOLIC_template_and_database" and keep it in the same directory of KofamKOALA hmm database and scripts.  
+
+3. METABOLIC uses the "METABOLIC_template_and_database" which contains the hmm result table and KEGG database information.  Decompress the METABOLIC_template_and_database.tgz to the folder "METABOLIC_template_and_database" and keep it in the same directory of KofamKOALA hmm database and scripts.  
+
 ```
   tar zxvf METABOLIC_template_and_database.tgz
 ```
 
-5. This software also contains "Accessory_scripts.gz", which needs to be decompressed before use. 
+4. This software also contains "Accessory_scripts.gz", which needs to be decompressed before use. 
+
 ```
   tar zxvf Accessory_scripts.tgz
 ```
-6. This software also contains "Motif.tgz", which needs to be decompressed before use. 
+5. This software also contains "Motif.tgz", which needs to be decompressed before use. 
+
 ```
   tar zxvf Motif.tgz
 ```
-7. You will download the most recent dbCAN-fam-HMMs.txt into a directory (that is made by you) “dbCAN2”. And parse the dbCAN-HMMdb.txt by "batch_hmmpress_for_dbCAN2_HMMdb.pl".    
+6. You will download the most recent dbCAN-fam-HMMs.txt into a directory (that is made by you) “dbCAN2”. And parse the dbCAN-HMMdb.txt by "batch_hmmpress_for_dbCAN2_HMMdb.pl".    
+
 ```
   mkdir dbCAN2
   cd dbCAN2
@@ -221,7 +168,8 @@ Decompress the METABOLIC_template_and_database.tgz to the folder "METABOLIC_temp
   perl ../Accessory_scripts/batch_hmmpress_for_dbCAN2_HMMdb.pl
   cd ../
 ```
-8. You will download the MEROPS Peptidase Protein Sequences (https://www.ebi.ac.uk/merops/download_list.shtml, No. 3 option). And parse the pepunit.lib by DIAMOND to make the BLASTP database.      
+7. You will download the MEROPS Peptidase Protein Sequences (https://www.ebi.ac.uk/merops/download_list.shtml, No. 3 option). And parse the pepunit.lib by DIAMOND to make the BLASTP database.      
+
 ```
   mkdir MEROPS
   cd MEROPS
@@ -229,8 +177,8 @@ Decompress the METABOLIC_template_and_database.tgz to the folder "METABOLIC_temp
   perl ../Accessory_scripts/make_pepunit_db.pl
   cd ../
 ```
-9. Finally, this software also contains "5_genomes_test.tgz", which needs to be decompressed before use. This is a set of 5 genomes that you can use to test run the program to see if it works correctly before running your real samples. (see end of page)
-```
-  tar zxvf 5_genomes_test.tgz
-```
+8. Finally, this software also contains "METABOLIC_test_files.tgz ", which needs to be decompressed before use. This is a set of test genomes and reads that you can use to test run the program to see if it works correctly before running your real samples. 
 
+```
+  tar zxvf METABOLIC_test_files.tgz
+```
