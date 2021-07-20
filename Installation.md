@@ -182,11 +182,9 @@ Once you've run the bash script, it is not necessary to run Step 2-8 described b
 ```
   tar zxvf METABOLIC_test_files.tgz
 ```
-
-
-
-
-
+<br>
+<br>
+<br>
 ## <a name="Quick_installation"></a> Quick installation:
 
 ### Docker 
@@ -249,11 +247,8 @@ docker run  -v /tmp:/tmp --entrypoint "perl" tin6150/metabolic /opt/METABOLIC/ME
 
 
 More information on Instructions of installing and building Docker version METABOLIC can be found here: https://github.com/AnantharamanLab/METABOLIC/tree/master/container
-
-
-
-
-
+<br>
+<br>
 ### Anaconda environment
 
 (*Contributed by [Dr. Daan Speth](https://github.com/dspeth)*)
