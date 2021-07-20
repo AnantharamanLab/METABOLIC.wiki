@@ -324,6 +324,36 @@ conda install gdown
 conda install perl-parallel-forkmanager
 
 (The original information could be found in [issue 27](https://github.com/AnantharamanLab/METABOLIC/issues/27))<br>
-The yaml file for the environment setting up: https://github.com/AnantharamanLab/METABOLIC/files/5962517/metabolic_environment.txt (extension needs to be changed from ".txt" to ".yml ")
 
 **Notice**: According to [Michal Strejcek](https://github.com/strejcem), conda has issues with Perl (Quoted here "Unfortunately, conda has issues with Perl. For example, installation of array::split previously exited with some compilation error. "); and if you are using R 4.x (we suggest to use R 3.x), some small changes need to be done in the script. Here is the link to his solutions to these issues: **https://github.com/AnantharamanLab/METABOLIC/issues/41**. 
+
+**Run by snakemake (additional)**<br>
+(Contributed by [Dr. Susheel Bhanu Busi](https://github.com/susheelbhanu))<br>
+The yaml file for the environment setting up: https://github.com/AnantharamanLab/METABOLIC/files/5962517/metabolic_environment.txt (extension needs to be changed from ".txt" to ".yml ")<br>
+METABOLIC can be run in a snakemake workflow as follows (as an example):
+```
+rule metabolic:
+    input:
+        fa="data/GL_R9_GL11_UP_2_O4.2.1.contigs.fasta",
+        reads="data/metabolic_reads.txt"
+    output:
+        directory("metabolic_output")
+    log:
+        out="logs/metabolic.out.log",
+        err="logs/metabolic.err.log"
+    conda:
+        os.path.join(ENV_DIR, "metabolic.yaml")
+    params:
+        gtdbtk=config["metabolic"]["db"],
+        metabolic=config["metabolic"]["directory"]
+    threads:
+        config["metabolic"]["threads"]
+    message:
+        "Running metabolic for all ROCK bins"
+    shell:
+        "(date && "
+        "export GTDBTK_DATA_PATH={params.gtdbtk} && "
+        """env PERL5LIB="" PERL_LOCAL_LIB_ROOT="" PERL_MM_OPT="" PERL_MB_OPT="" cpanm Array::Split && """
+        "perl {params.metabolic}/METABOLIC-C.pl -t {threads} -in-gn $(dirname {input.fa}) -r {input.reads} -o {output} && "
+        "date) 2> {log.err} > {log.out}"
+```
