@@ -182,3 +182,155 @@ Once you've run the bash script, it is not necessary to run Step 2-8 described b
 ```
   tar zxvf METABOLIC_test_files.tgz
 ```
+
+
+
+
+
+## <a name="Quick_installation"></a> Quick installation:
+
+### Docker 
+
+(Docker version METABOLIC is suggested by the authors when you have trouble in installing the standalone version METABOLIC)
+
+(*Contributed by [Mr. Tin Ho](https://github.com/tin6150)*)
+
+**1. Starting the Metabolic container via Docker:**
+
+ Interactive run (note that content in container are ephemeral. saving kinda work if you use `docker commit ...`: 
+
+```
+cd METABOLIC; mkdir temp; tar xfz ~/Downloads/5_genomes_test.tgz
+docker run -it -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix -v "$PWD":/tmp/home --user=$(id -u):$(id -g)  tin6150/metabolic
+cd /opt/METABOLIC
+perl METABOLIC-G.pl -help
+perl /opt/METABOLIC/METABOLIC-G.pl -in-gn /tmp/home/5_genomes_test/Genome_files -o /tmp/home/metabolic_out
+```
+
+ Non interactive, scriptable run: 
+
+```
+docker pull tin6150/metabolic
+docker run  -v "$(pwd)":/tmp/home --entrypoint "perl" tin6150/metabolic /opt/METABOLIC/METABOLIC-G.pl -t 34 -in-gn /tmp/home/5_genomes_test/Genome_files -o /tmp/home/metabolic_out
+# Output will be in ./metabolic_out
+```
+
+**2. Debug runs/tests:**
+
+```
+docker run  -it -v $HOME:/home/tin tin6150/metabolic
+docker exec -it pluto_amp bash                 # additional terminal into existing running container
+
+# testing intermediary container use:
+docker run  -it -v $HOME:/home/tin tin6150/base4metabolic
+docker run  -it -v $HOME:/home/tin tin6150/perl4metabolic
+
+# checking PERL5LIB @INC
+env -i perl -V    # ignores the PERL5LIB env var
+env    perl -V
+# both should return the same output,
+# but if root's env got inherited, clear it with something like export PERL5LIB=''
+```
+
+**3. Database for GTDB-Tk**
+
+ GTDB-Tk is needed when running METABOLIC-C. You will need to first set up the GTDB-Tk database as:
+
+```
+GTDBTK_DATA_PATH=/tmp/GTDBTK_DATA
+cd $GTDBTK_DATA_PATH
+wget https://data.ace.uq.edu.au/public/gtdb/data/releases/release89/89.0/gtdbtk_r89_data.tar.gz
+tar xzf gtdbtk_r89_data.tar.gz
+# See https://github.com/Ecogenomics/GTDBTk for links to newer db
+
+docker run  -v /tmp:/tmp --entrypoint "perl" tin6150/metabolic /opt/METABOLIC/METABOLIC-G.pl -t 34 -in-gn /tmp//5_genomes_test/Genome_files -o /tmp/metabolic_out
+```
+
+
+
+More information on Instructions of installing and building Docker version METABOLIC can be found here: https://github.com/AnantharamanLab/METABOLIC/tree/master/container
+
+
+
+
+
+### Anaconda environment
+
+(*Contributed by [Dr. Daan Speth](https://github.com/dspeth)*)
+
+The coment below highlights the steps that worked to get an anaconda environment set up with all the dependencies required to run METABOLIC in both C and G mode. Further down this thread I've posted a yaml file with the specifications for that environment. Note that this does not install METABOLIC itself, this still needs to be cloned from this repository, and the resulting `METABOLIC` directory needs to be put in `$PATH` for the scripts to run.
+
+One additional step is required: the shebang line of the two main scripts (`METABOLIC-C.pl` and `METABOLIC-G.pl`) should be edited to match the perl installation in your conda environment (ie: `#! /path/to/conda/env/bin/perl`)
+
+\##############
+Orginal comment:
+
+I spent a bunch of time today getting METABOLIC installed in a conda environment, and I found that the order in which I installed the dependencies mattered for the success of the install. Finally got it working with the list of commands below.
+
+the only actual issue is a dependency missing in the documentation:
+Parallel::Forkmanager
+edit: ah, and ggraph is listed as a dependency twice
+
+Otherwise, I hope this is helpful for people trying to get the software installed
+
+**conda channels I have added (r channel is not needed for the install):**
+
+https://conda.anaconda.org/conda-forge/linux-64
+https://conda.anaconda.org/conda-forge/noarch
+https://conda.anaconda.org/bioconda/linux-64
+https://conda.anaconda.org/bioconda/noarch
+https://repo.anaconda.com/pkgs/main/linux-64
+https://repo.anaconda.com/pkgs/main/noarch
+https://repo.anaconda.com/pkgs/r/linux-64
+https://repo.anaconda.com/pkgs/r/noarch
+
+**create env**
+
+conda create -n metabolic
+conda activate metabolic
+
+**conda install the required tools**
+
+conda install sambamba
+conda install bamtools
+conda install coverm # installs perl 5.32
+conda install gtdbtk
+conda install diamond
+conda install bowtie2
+conda install R=3.6.0
+
+**conda install R dependencies**
+
+conda install r-tidyverse=1.3.0
+conda install r-diagram
+conda install r-ggthemes
+conda install r-ggalluvial
+conda install r-ggraph
+conda install r-openxlsx
+conda install r-pdftools
+
+**conda install perl dependencies**
+
+conda install perl-data-dumper # downgrades perl to 5.26.2
+conda install perl-excel-writer-xlsx
+conda install perl-posix
+conda install perl-getopt-long
+conda install perl-statistics-descriptive
+conda install perl-bioperl
+
+**get the one pesky perl dependency not available through conda**
+
+conda install perl-app-cpanminus
+env PERL5LIB="" PERL_LOCAL_LIB_ROOT="" PERL_MM_OPT="" PERL_MB_OPT="" cpanm Array::Split
+
+**conda install gdown**
+
+conda install gdown
+
+**conda install the perl package to solve the first (and so far only) error**
+
+conda install perl-parallel-forkmanager
+
+(The original information could be found in [issue 27](https://github.com/AnantharamanLab/METABOLIC/issues/27))
+
+**Notice**: According to [Michal Strejcek](https://github.com/strejcem), conda has issues with Perl (Quoted here "Unfortunately, conda has issues with Perl. For example, installation of array::split previously exited with some compilation error. "); and if you are using R 4.x (we suggest to use R 3.x), some small changes need to be done in the script. Here is the link to his solutions to these issues: **https://github.com/AnantharamanLab/METABOLIC/issues/41**. 
