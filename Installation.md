@@ -326,10 +326,13 @@ conda install perl-parallel-forkmanager
 (The original information could be found in [issue 27](https://github.com/AnantharamanLab/METABOLIC/issues/27))<br>
 
 **Notice**: According to [Michal Strejcek](https://github.com/strejcem), conda has issues with Perl (Quoted here "Unfortunately, conda has issues with Perl. For example, installation of array::split previously exited with some compilation error. "); and if you are using R 4.x (we suggest to use R 3.x), some small changes need to be done in the script. Here is the link to his solutions to these issues: **https://github.com/AnantharamanLab/METABOLIC/issues/41**. 
+<br>
+<br>
 
-**Run by snakemake (additional)**<br>
-(Contributed by [Dr. Susheel Bhanu Busi](https://github.com/susheelbhanu))<br>
+**Run by Snakemake (additional)**<br>
+(Contributed by [Dr. Susheel Bhanu Busi](https://github.com/susheelbhanu) in [issue 27](https://github.com/AnantharamanLab/METABOLIC/issues/27))<br>
 The yaml file for the environment setting up: https://github.com/AnantharamanLab/METABOLIC/files/5962517/metabolic_environment.txt (extension needs to be changed from ".txt" to ".yml ")<br>
+<br>
 METABOLIC can be run in a snakemake workflow as follows (as an example):
 ```
 rule metabolic:
@@ -342,7 +345,7 @@ rule metabolic:
         out="logs/metabolic.out.log",
         err="logs/metabolic.err.log"
     conda:
-        os.path.join(ENV_DIR, "metabolic.yaml")
+        os.path.join(ENV_DIR, "metabolic.yaml") # the same as metabolic_environment.yml
     params:
         gtdbtk=config["metabolic"]["db"],
         metabolic=config["metabolic"]["directory"]
@@ -357,3 +360,4 @@ rule metabolic:
         "perl {params.metabolic}/METABOLIC-C.pl -t {threads} -in-gn $(dirname {input.fa}) -r {input.reads} -o {output} && "
         "date) 2> {log.err} > {log.out}"
 ```
+**Notice**: The Array::Split installation happens after the conda environment is built. Haven't found a way around this yet, but it seems to be working.
