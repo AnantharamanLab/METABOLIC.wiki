@@ -1,5 +1,5 @@
 ### <a name="Metabolic_usage"></a> METABOLIC Usage:
-
+<img src="https://github.com/AnantharamanLab/METABOLIC/blob/master/METABOLICWorkflow.jpg" width="90%"><br>
 #### All Required and Optional Flags:
 
 To view the options that METABOLIC-C.pl and METABOLIC-G.pl have, please type:
