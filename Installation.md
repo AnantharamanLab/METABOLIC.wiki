@@ -27,6 +27,7 @@ If you are planning to use only METABOLIC-G, you don't need to install GTDB-tk.
 9. **[Samtools](https://www.htslib.org)** (only for METABOLIG-C)
 10. **[Bowtie 2](https://github.com/BenLangmead/bowtie2)** (only for METABOLIG-C)
 11. **[GTDB-Tk](https://ecogenomics.github.io/GTDBTk/)** (only for METABOLIG-C)
+12. **[gdown](https://github.com/wkentaro/gdown)** (for downloading METABOLIC_test_files.tgz)
 
 Each of these programs should be in the PATH so that they can be accessed regardless of location.   
 <br/>
