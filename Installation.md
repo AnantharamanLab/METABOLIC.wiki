@@ -184,7 +184,7 @@ Once you've run the bash script, it is not necessary to run Step 2-8 described b
 ```
 <br>
 <br>
-<br>
+
 ## <a name="Quick_installation"></a> Quick installation:
 
 ### Docker 
@@ -243,9 +243,6 @@ tar xzf gtdbtk_r89_data.tar.gz
 
 docker run  -v /tmp:/tmp --entrypoint "perl" tin6150/metabolic /opt/METABOLIC/METABOLIC-G.pl -t 34 -in-gn /tmp//5_genomes_test/Genome_files -o /tmp/metabolic_out
 ```
-
-
-
 More information on Instructions of installing and building Docker version METABOLIC can be found here: https://github.com/AnantharamanLab/METABOLIC/tree/master/container
 <br>
 <br>
@@ -270,53 +267,53 @@ Otherwise, I hope this is helpful for people trying to get the software installe
 
 **conda channels I have added (r channel is not needed for the install):**
 
-https://conda.anaconda.org/conda-forge/linux-64
-https://conda.anaconda.org/conda-forge/noarch
-https://conda.anaconda.org/bioconda/linux-64
-https://conda.anaconda.org/bioconda/noarch
-https://repo.anaconda.com/pkgs/main/linux-64
-https://repo.anaconda.com/pkgs/main/noarch
-https://repo.anaconda.com/pkgs/r/linux-64
-https://repo.anaconda.com/pkgs/r/noarch
+https://conda.anaconda.org/conda-forge/linux-64<br>
+https://conda.anaconda.org/conda-forge/noarch<br>
+https://conda.anaconda.org/bioconda/linux-64<br>
+https://conda.anaconda.org/bioconda/noarch<br>
+https://repo.anaconda.com/pkgs/main/linux-64<br>
+https://repo.anaconda.com/pkgs/main/noarch<br>
+https://repo.anaconda.com/pkgs/r/linux-64<br>
+https://repo.anaconda.com/pkgs/r/noarch<br>
 
 **create env**
 
-conda create -n metabolic
-conda activate metabolic
+conda create -n metabolic<br>
+conda activate metabolic<br>
 
 **conda install the required tools**
 
-conda install sambamba
-conda install bamtools
-conda install coverm # installs perl 5.32
-conda install gtdbtk
-conda install diamond
-conda install bowtie2
-conda install R=3.6.0
+conda install sambamba<br>
+conda install bamtools<br>
+conda install coverm # installs perl 5.32<br>
+conda install gtdbtk<br>
+conda install diamond<br>
+conda install bowtie2<br>
+conda install R=3.6.0<br>
 
 **conda install R dependencies**
 
-conda install r-tidyverse=1.3.0
-conda install r-diagram
-conda install r-ggthemes
-conda install r-ggalluvial
-conda install r-ggraph
-conda install r-openxlsx
-conda install r-pdftools
+conda install r-tidyverse=1.3.0<br>
+conda install r-diagram<br>
+conda install r-ggthemes<br>
+conda install r-ggalluvial<br>
+conda install r-ggraph<br>
+conda install r-openxlsx<br>
+conda install r-pdftools<br>
 
 **conda install perl dependencies**
 
-conda install perl-data-dumper # downgrades perl to 5.26.2
-conda install perl-excel-writer-xlsx
-conda install perl-posix
-conda install perl-getopt-long
-conda install perl-statistics-descriptive
-conda install perl-bioperl
+conda install perl-data-dumper # downgrades perl to 5.26.2<br>
+conda install perl-excel-writer-xlsx<br>
+conda install perl-posix<br>
+conda install perl-getopt-long<br>
+conda install perl-statistics-descriptive<br>
+conda install perl-bioperl<br>
 
 **get the one pesky perl dependency not available through conda**
 
-conda install perl-app-cpanminus
-env PERL5LIB="" PERL_LOCAL_LIB_ROOT="" PERL_MM_OPT="" PERL_MB_OPT="" cpanm Array::Split
+conda install perl-app-cpanminus<br>
+env PERL5LIB="" PERL_LOCAL_LIB_ROOT="" PERL_MM_OPT="" PERL_MB_OPT="" cpanm Array::Split<br>
 
 **conda install gdown**
 
@@ -326,6 +323,7 @@ conda install gdown
 
 conda install perl-parallel-forkmanager
 
-(The original information could be found in [issue 27](https://github.com/AnantharamanLab/METABOLIC/issues/27))
+(The original information could be found in [issue 27](https://github.com/AnantharamanLab/METABOLIC/issues/27))<br>
+The yaml file for the environment setting up: https://github.com/AnantharamanLab/METABOLIC/files/5962517/metabolic_environment.txt (extension needs to be changed from ".txt" to ".yml ")
 
 **Notice**: According to [Michal Strejcek](https://github.com/strejcem), conda has issues with Perl (Quoted here "Unfortunately, conda has issues with Perl. For example, installation of array::split previously exited with some compilation error. "); and if you are using R 4.x (we suggest to use R 3.x), some small changes need to be done in the script. Here is the link to his solutions to these issues: **https://github.com/AnantharamanLab/METABOLIC/issues/41**. 
