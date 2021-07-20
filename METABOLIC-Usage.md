@@ -87,7 +87,7 @@ perl METABOLIC-C.pl -in-gn [path_to_folder_with_genome_files] -r [path_to_list_o
 | [METABOLIC_Figures/](https://github.com/AnantharamanLab/METABOLIC/wiki/METABOLIC-Usage#METABOLIC_figures) | All figures output from the running of METABOLIC             | X                        | X                        |
 | METABOLIC_Figures_Input/                                     | All input files for R-generated diagrams                     | X                        | X                        |
 | METABOLIC_result_each_spreadsheet/                           | TSV files representing each sheet of the created METABOLIC_result.xlsx file | X                        | X                        |
-| [MN-score_result/](https://github.com/AnantharamanLab/METABOLIC/wiki/METABOLIC-Usage#MN-score_result)/                                             | The resulted table for MN-score                              | X                        |                          |
+| [MN-score_result/](https://github.com/AnantharamanLab/METABOLIC/wiki/METABOLIC-Usage#MN-score_result)                                             | The resulted table for MN-score                              | X                        |                          |
 | [METABOLIC_result.xlsx](https://github.com/AnantharamanLab/METABOLIC/wiki/METABOLIC-Usage#METABOLIC_result_table) | The resulting excel file of METABOLIC                        | X                        | X                        |
 
 
