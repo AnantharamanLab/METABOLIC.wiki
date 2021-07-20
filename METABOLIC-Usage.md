@@ -74,7 +74,7 @@ perl METABOLIC-C.pl -in-gn [path_to_folder_with_genome_files] -r [path_to_list_o
 <br>
 <br>
 
-## METABOLIC Output Files:
+### <a name="Metabolic_output_files"></a> METABOLIC output files:
 
 #### Output Files Overview:
 
