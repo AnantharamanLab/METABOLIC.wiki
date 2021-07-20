@@ -13,6 +13,9 @@ Welcome to the METABOLIC wiki!
 * [Install instructions](https://github.com/AnantharamanLab/METABOLIC/wiki/Installation#Install_instructions) - what are the steps to properly install METABOLIC?
 * [Quick installation](https://github.com/AnantharamanLab/METABOLIC/wiki/Installation#Quick_installation) - what are the steps to quickly install METABOLIC?
 
+# Running METABOLIC
+* [METABOLIC Usage](https://github.com/AnantharamanLab/METABOLIC/wiki/METABOLIC-Usage#Metabolic_usage) - how to run METABOLIC-G and METABOLIC-C
+
 
 ## <a name="About"></a> About:
 **MET**abolic **A**nd **B**ioge**O**chemistry ana**L**yses **I**n mi**C**robes  
