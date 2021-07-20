@@ -175,8 +175,8 @@ The resulted files are placed in the directory `Metabolic_network/`.
 For MN-score result, the table showing the MN-score (Metabolic Networking score) will be generated ("MN-score_result.txt"). The first column indicates the MN-score for each function. The rest part of the table indicates the contribution percentage of each phylum to the corresponding function. 
 
 An example was given:
-
-[img](https://github.com/AnantharamanLab/METABOLIC/raw/master/MN-score_table_example.jpg)(https://github.com/AnantharamanLab/METABOLIC/blob/master/MN-score_table_example.jpg)
+<br>
+<img src="https://github.com/AnantharamanLab/METABOLIC/raw/master/MN-score_table_example.jpg" width="80%"><br>
 
 ***Notice:***
 
