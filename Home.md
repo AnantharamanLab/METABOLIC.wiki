@@ -3,19 +3,19 @@ Welcome to the METABOLIC wiki!
 <img src="https://github.com/AnantharamanLab/METABOLIC/blob/master/METABOLIC.jpg" width="85%">
 
 # Introduction
-* [About](#About) - what does this software do?
+* [About](#About) - What does this software do?
 * [Contact](#Contact) - How to contact us?
 * [Citation](#Citation) - How to cite us?
 
 # Installation
-* [System requirement](https://github.com/AnantharamanLab/METABOLIC/wiki/Installation#System_requirement) - what's the system requirement to install METABOLIC?
-* [Dependencies overview](https://github.com/AnantharamanLab/METABOLIC/wiki/Installation#Dependencies_overview) - what are the dependencies to install METABOLIC?
-* [Install instructions](https://github.com/AnantharamanLab/METABOLIC/wiki/Installation#Install_instructions) - what are the steps to properly install METABOLIC?
-* [Quick installation](https://github.com/AnantharamanLab/METABOLIC/wiki/Installation#Quick_installation) - what are the steps to quickly install METABOLIC?
+* [System requirement](https://github.com/AnantharamanLab/METABOLIC/wiki/Installation#System_requirement) - What's the system requirement to install METABOLIC?
+* [Dependencies overview](https://github.com/AnantharamanLab/METABOLIC/wiki/Installation#Dependencies_overview) - What are the dependencies to install METABOLIC?
+* [Install instructions](https://github.com/AnantharamanLab/METABOLIC/wiki/Installation#Install_instructions) - What are the steps to properly install METABOLIC?
+* [Quick installation](https://github.com/AnantharamanLab/METABOLIC/wiki/Installation#Quick_installation) - What are the steps to quickly install METABOLIC?
 
 # Running METABOLIC
-* [METABOLIC Usage](https://github.com/AnantharamanLab/METABOLIC/wiki/METABOLIC-Usage#Metabolic_usage) - how to run METABOLIC-G and METABOLIC-C
-
+* [METABOLIC Usage](https://github.com/AnantharamanLab/METABOLIC/wiki/METABOLIC-Usage#Metabolic_usage) - How to run METABOLIC-G and METABOLIC-C?
+* [METABOLIC output files](https://github.com/AnantharamanLab/METABOLIC/wiki/METABOLIC-Usage#-metabolic-output-files) - What are the outputs?
 
 ## <a name="About"></a> About:
 **MET**abolic **A**nd **B**ioge**O**chemistry ana**L**yses **I**n mi**C**robes  
