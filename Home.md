@@ -16,6 +16,7 @@ Welcome to the METABOLIC wiki!
 # Running METABOLIC
 * [METABOLIC Usage](https://github.com/AnantharamanLab/METABOLIC/wiki/METABOLIC-Usage#Metabolic_usage) - How to run METABOLIC-G and METABOLIC-C?
 * [METABOLIC output files](https://github.com/AnantharamanLab/METABOLIC/wiki/METABOLIC-Usage#-metabolic-output-files) - What are the outputs?
+* [METABOLIC version updates](https://github.com/AnantharamanLab/METABOLIC/wiki/METABOLIC-Usage#METABOLIC_version_updates) - What are the updates?
 
 ## <a name="About"></a> About:
 **MET**abolic **A**nd **B**ioge**O**chemistry ana**L**yses **I**n mi**C**robes  
