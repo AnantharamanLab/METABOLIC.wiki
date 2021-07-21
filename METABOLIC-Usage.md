@@ -180,3 +180,30 @@ An example was given:
 ***Notice:***
 
 If you use metatranscriptomic reads instead of metagenomic reads in METABOLIC-C, gene coverage result will be replaced by transcript coverage [normalized into Reads Per Kilobase of transcript, per Million mapped reads (RPKM)] and all the community analyses were performed based on the transcript coverage instead. A result file of "All_gene_collections_transcript_coverage.txt" will be generated in the output directory in lieu of "All_gene_collections_gene_coverage.txt".
+<br>
+<br>
+
+### **<a name="METABOLIC_version_updates"></a> METABOLIC version updates:**
+- **v4.0 -- Jun 22, 2020 --**
+METABOLIC now uses an R script to generate METABOLIC_result.xlsx, which fixes issues with the generation of a corrupt METABOLIC_result.xlsx file <br>
+Test input data now includes both five nucleotide fasta files and one set of paired sequencing reads, allowing all capabilities of both METABOLIC-G.pl and METABOLIC-C.pl to be tested <br>
+The MN-score table has been provided as one of the results by METABOLIC-C <br>
+Updated the motif checking step for pmo/amo, dsrE/tusD, dsrH/tusB, and dsrF/tusC <br>
+Updated the "reads-type" option allowing the use of metatranscriptomic reads to conduct community analysis <br>
+Updated the script error of assigning module step presence to be the same with module step presence <br>
+
+- **v3.0 -- Feb 18, 2020 --**
+Provide an option to let the user reduce the size of Kofam Hmm profiles (only use KOs that can be found in Modules) to speed up the calculation <br>
+Change HMMER to v3.3 to speed up the calculation <br>
+
+- **v2.0 -- Nov 5, 2019 --**
+Add more functions on visualization, add more annotations, make the software faster <br>
+
+- **v1.3 -- Sep 5, 2019 --**
+Fix the output folder problem, the perl script could be called in another place instead of the original place <br>
+
+- **v1.2 -- Sep 5, 2019 --**
+Fix the prodigal parallel run, change "working-dir" to "METABOLIC-dir" <br>
+
+- **v1.1 -- Sep 4, 2019 --**
+Fix the parallel problem, change from hmmscan to hmmsearch, and update the "METABOLIC_template_and_database" <br>
