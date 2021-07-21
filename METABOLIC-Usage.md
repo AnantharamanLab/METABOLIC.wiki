@@ -29,6 +29,7 @@ SRR3577362_sub2_1.fastq,SRR3577362_sub2_2.fastq
 ```
 
 ***Note that the two different sets of paired reads are separated by a line return (new line), and two 			reads in each line are separated by a "," but not " ," or " , " (no spaces before or after comma).***
+
 <br>
 <br>
 
@@ -43,6 +44,7 @@ perl METABOLIC-G.pl -test true
 
 perl METABOLIC-C.pl -test true
 ```
+
 <br>
 <br>
 
@@ -71,8 +73,10 @@ In order to run METABOLIC-C, **AT LEAST** the following flags should be used for
 ```
 perl METABOLIC-C.pl -in-gn [path_to_folder_with_genome_files] -r [path_to_list_of_paired_reads] -o [output_directory_to_be_created]
 ```
-<br>
-<br>
+<br/>
+[Go Back to the homepage](https://github.com/AnantharamanLab/METABOLIC/wiki)
+<br/>
+<br/>
 
 ### <a name="Metabolic_output_files"></a> METABOLIC output files:
 
@@ -180,6 +184,9 @@ An example was given:
 ***Notice:***
 
 If you use metatranscriptomic reads instead of metagenomic reads in METABOLIC-C, gene coverage result will be replaced by transcript coverage [normalized into Reads Per Kilobase of transcript, per Million mapped reads (RPKM)] and all the community analyses were performed based on the transcript coverage instead. A result file of "All_gene_collections_transcript_coverage.txt" will be generated in the output directory in lieu of "All_gene_collections_gene_coverage.txt".
+<br/>
+
+[Go Back to the homepage](https://github.com/AnantharamanLab/METABOLIC/wiki)
 <br>
 <br>
 
@@ -207,3 +214,6 @@ If you use metatranscriptomic reads instead of metagenomic reads in METABOLIC-C,
 
 **v1.1 -- Sep 4, 2019 --** <br>
 - Fix the parallel problem, change from hmmscan to hmmsearch, and update the "METABOLIC_template_and_database" <br>
+<br/>
+
+[Go Back to the homepage](https://github.com/AnantharamanLab/METABOLIC/wiki)
