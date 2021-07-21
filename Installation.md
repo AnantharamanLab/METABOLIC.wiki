@@ -12,6 +12,9 @@ If you are planning to use only METABOLIC-G, you don't need to install GTDB-tk.
 | METABOLIC program with unzipped files | 7.69 Gb (including HMM database)    |
 | GTDB-Tk Reference Data                | 28 Gb                               |
 <br/>
+
+[Go Back to the homepage](https://github.com/AnantharamanLab/METABOLIC/wiki)
+<br/>
 <br/>
 
 ## <a name="Dependencies_overview"></a> Dependencies overview:
@@ -92,10 +95,13 @@ q()
 &emsp;&emsp;&emsp;&emsp;18. *dplyr* **(v0.8.5)**<br />
 &emsp;&emsp;&emsp;&emsp;19. *openxlsx* **(v4.1.4)**<br />
 
-**To ensure efficient and successful installation of METABOLIC, make sure that all dependencies are properly installed prior to download of the METABOLIC software.**
+**To ensure efficient and successful installation of METABOLIC, make sure that all dependencies are properly installed prior to download of the METABOLIC software.** <br />
+<br />
+[Go Back to the homepage](https://github.com/AnantharamanLab/METABOLIC/wiki)
 <br />
 <br />
-<br />
+
+
 ## <a name="Install_instructions"></a> Installation instructions:
 
 1. Go to where you want the program to be and clone the github repository by using the following command:  
@@ -182,6 +188,9 @@ Once you've run the bash script, it is not necessary to run Step 2-8 described b
 ```
   tar zxvf METABOLIC_test_files.tgz
 ```
+<br>
+
+[Go Back to the homepage](https://github.com/AnantharamanLab/METABOLIC/wiki)
 <br>
 <br>
 
@@ -361,3 +370,7 @@ rule metabolic:
         "date) 2> {log.err} > {log.out}"
 ```
 **Notice**: The Array::Split installation happens after the conda environment is built. Haven't found a way around this yet, but it seems to be working.
+
+<br>
+
+[Go Back to the homepage](https://github.com/AnantharamanLab/METABOLIC/wiki)
