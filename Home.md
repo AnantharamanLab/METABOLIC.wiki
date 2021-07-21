@@ -1,4 +1,4 @@
-Welcome to the METABOLIC wiki! 
+Wellcome to METABOLIC Wiki page
 
 <img src="https://github.com/AnantharamanLab/METABOLIC/blob/master/METABOLIC.jpg" width="85%">
 
