@@ -31,7 +31,6 @@ SRR3577362_sub2_1.fastq,SRR3577362_sub2_2.fastq
 ***Note that the two different sets of paired reads are separated by a line return (new line), and two 			reads in each line are separated by a "," but not " ," or " , " (no spaces before or after comma).***
 
 <br>
-<br>
 
 #### Running Test Data:
 
@@ -44,8 +43,6 @@ perl METABOLIC-G.pl -test true
 
 perl METABOLIC-C.pl -test true
 ```
-
-<br>
 <br>
 
 #### How To Run METABOLIC:
@@ -74,6 +71,7 @@ In order to run METABOLIC-C, **AT LEAST** the following flags should be used for
 perl METABOLIC-C.pl -in-gn [path_to_folder_with_genome_files] -r [path_to_list_of_paired_reads] -o [output_directory_to_be_created]
 ```
 <br/>
+
 [Go Back to the homepage](https://github.com/AnantharamanLab/METABOLIC/wiki)
 <br/>
 <br/>
