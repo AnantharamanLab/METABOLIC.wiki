@@ -54,6 +54,7 @@ cpan -i Data::Dumper
 Example 3:
 cpanm Data::Dumper
 ```
+
 &emsp;&emsp;&emsp;&emsp;1. *Data::Dumper*<br />
 &emsp;&emsp;&emsp;&emsp;2. *POSIX*<br />
 &emsp;&emsp;&emsp;&emsp;3. *Getopt::Long*<br />
@@ -106,7 +107,7 @@ q()
 
 ## <a name="Install_instructions"></a> Installation instructions:
 
-1. Go to where you want the program to be and clone the github repository by using the following command:  
+1 Go to where you want the program to be and clone the github repository by using the following command:  
 ```
 git clone https://github.com/AnantharamanLab/METABOLIC.git
 ```
@@ -127,10 +128,10 @@ Once you've run the bash script, it is not necessary to run Step 2-8 described b
 
 
 
-2. METABOLIC requires the KofamKOALA hmm and METABOLIC hmm databases   
+2 METABOLIC requires the KofamKOALA hmm and METABOLIC hmm databases   
    [KofamKOALA website](https://www.genome.jp/tools/kofamkoala/)
 
-   2.1. Download KofamKOALA hmm database files: 
+   &emsp;2.1 Download KofamKOALA hmm database files: 
 
 ```
     mkdir kofam_database  
@@ -145,29 +146,29 @@ Once you've run the bash script, it is not necessary to run Step 2-8 described b
     perl batch_hmmpress.pl  
 ```
 
-   &emsp;2.2. The METABOLIC hmm database in "METABOLIC_hmm_db.tgz" contains custom hmm files, self-parsed Pfam and TIRGfam files. It needs to be decompressed to the folder "METABOLIC_hmm_db" and stays in the same directory of KofamKOALA hmm database and scripts.  
+   &emsp;2.2 The METABOLIC hmm database in "METABOLIC_hmm_db.tgz" contains custom hmm files, self-parsed Pfam and TIRGfam files. It needs to be decompressed to the folder "METABOLIC_hmm_db" and stays in the same directory of KofamKOALA hmm database and scripts.  
 
 ```
   tar zxvf METABOLIC_hmm_db.tgz
 ```
 
-3. METABOLIC uses the "METABOLIC_template_and_database" which contains the hmm result table and KEGG database information.  Decompress the METABOLIC_template_and_database.tgz to the folder "METABOLIC_template_and_database" and keep it in the same directory of KofamKOALA hmm database and scripts.  
+3 METABOLIC uses the "METABOLIC_template_and_database" which contains the hmm result table and KEGG database information.  Decompress the METABOLIC_template_and_database.tgz to the folder "METABOLIC_template_and_database" and keep it in the same directory of KofamKOALA hmm database and scripts.  
 
 ```
   tar zxvf METABOLIC_template_and_database.tgz
 ```
 
-4. This software also contains "Accessory_scripts.gz", which needs to be decompressed before use. 
+4 This software also contains "Accessory_scripts.gz", which needs to be decompressed before use. 
 
 ```
   tar zxvf Accessory_scripts.tgz
 ```
-5. This software also contains "Motif.tgz", which needs to be decompressed before use. 
+5 This software also contains "Motif.tgz", which needs to be decompressed before use. 
 
 ```
   tar zxvf Motif.tgz
 ```
-6. You will download the most recent dbCAN-fam-HMMs.txt into a directory (that is made by you) “dbCAN2”. And parse the dbCAN-HMMdb.txt by "batch_hmmpress_for_dbCAN2_HMMdb.pl".    
+6 You will download the most recent dbCAN-fam-HMMs.txt into a directory (that is made by you) “dbCAN2”. And parse the dbCAN-HMMdb.txt by "batch_hmmpress_for_dbCAN2_HMMdb.pl".    
 
 ```
   mkdir dbCAN2
@@ -176,7 +177,7 @@ Once you've run the bash script, it is not necessary to run Step 2-8 described b
   perl ../Accessory_scripts/batch_hmmpress_for_dbCAN2_HMMdb.pl
   cd ../
 ```
-7. You will download the MEROPS Peptidase Protein Sequences (https://www.ebi.ac.uk/merops/download_list.shtml, No. 3 option). And parse the pepunit.lib by DIAMOND to make the BLASTP database.      
+7 You will download the MEROPS Peptidase Protein Sequences (https://www.ebi.ac.uk/merops/download_list.shtml, No. 3 option). And parse the pepunit.lib by DIAMOND to make the BLASTP database.      
 
 ```
   mkdir MEROPS
@@ -185,7 +186,7 @@ Once you've run the bash script, it is not necessary to run Step 2-8 described b
   perl ../Accessory_scripts/make_pepunit_db.pl
   cd ../
 ```
-8. Finally, this software also contains "METABOLIC_test_files.tgz ", which needs to be downloaded from Google Drive and decompressed before use. This is a set of test genomes and reads that you can use to test run the program to see if it works correctly before running your real samples. 
+8 Finally, this software also contains "METABOLIC_test_files.tgz ", which needs to be downloaded from Google Drive and decompressed before use. This is a set of test genomes and reads that you can use to test run the program to see if it works correctly before running your real samples. 
 
 ```
 gdown --quiet https://drive.google.com/uc?id=1JQJpw_elM4IyGo_BIfioy8XnmqgoN-Iw  
