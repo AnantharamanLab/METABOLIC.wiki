@@ -34,7 +34,9 @@ If you are planning to use only METABOLIC-G, you don't need to install GTDB-tk.
 12. **[gdown](https://github.com/wkentaro/gdown)** (for downloading METABOLIC_test_files.tgz)
 
 Each of these programs should be in the PATH so that they can be accessed regardless of location. 
+
 <br/>
+
 **Perl and R Dependencies Detailed Instructions:**<br />
 **Perl Modules:**<br />
 &emsp;&emsp;To install, use the cpan shell by entering "perl -MCPAN -e shell cpan" and then entering<br />
