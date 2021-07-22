@@ -185,10 +185,12 @@ Once you've run the bash script, it is not necessary to run Step 2-8 described b
   perl ../Accessory_scripts/make_pepunit_db.pl
   cd ../
 ```
-8. Finally, this software also contains "METABOLIC_test_files.tgz ", which needs to be decompressed before use. This is a set of test genomes and reads that you can use to test run the program to see if it works correctly before running your real samples. 
+8. Finally, this software also contains "METABOLIC_test_files.tgz ", which needs to be downloaded from Google Drive and decompressed before use. This is a set of test genomes and reads that you can use to test run the program to see if it works correctly before running your real samples. 
 
 ```
-  tar zxvf METABOLIC_test_files.tgz
+gdown --quiet https://drive.google.com/uc?id=1JQJpw_elM4IyGo_BIfioy8XnmqgoN-Iw  
+tar zxvf METABOLIC_test_files.tgz
+rm *.tgz
 ```
 <br>
 
