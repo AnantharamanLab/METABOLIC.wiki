@@ -261,9 +261,13 @@ More information on Instructions of installing and building Docker version METAB
 
 (*Contributed by [Dr. Daan Speth](https://github.com/dspeth)*)
 
-The coment below highlights the steps that worked to get an anaconda environment set up with all the dependencies required to run METABOLIC in both C and G mode. Further down this thread I've posted a yaml file with the specifications for that environment. **Note that this does not install METABOLIC itself but only the dependent environment; it still needs to be cloned from this repository**, and the resulting `METABOLIC` directory needs to be put in `$PATH` for the scripts to run.
+The coment below highlights the steps that worked to get an anaconda environment set up with all the dependencies required to run METABOLIC in both C and G mode (only dependent programs and Perl and R dependencies). Further down this thread I've posted a yaml file with the specifications for that environment.
+<br>
 
-One additional step is required: the shebang line of the two main scripts (`METABOLIC-C.pl` and `METABOLIC-G.pl`) should be edited to match the perl installation in your conda environment (ie: `#! /path/to/conda/env/bin/perl`)
+**Note that this does not install METABOLIC itself but only the dependent environment. It still needs to clone METABOLIC from this repository, the resulting `METABOLIC` directory needs to be put in `$PATH` for the scripts to run. And all the dependent databases (steps 2-8 in Installation instructions) need to be set up too.**
+<br>
+
+**One additional step is required: the shebang line of the two main scripts (`METABOLIC-C.pl` and `METABOLIC-G.pl`) should be edited to match the perl installation in your conda environment (ie: `#! /path/to/conda/env/bin/perl`)**
 
 \##############
 Orginal comment:
