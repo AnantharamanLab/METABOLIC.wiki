@@ -26,7 +26,7 @@ If you are planning to use only METABOLIC-G, you don't need to install GTDB-tk.
 4. **[Sambamba](https://github.com/biod/sambamba) (>= v0.7.0)** (only for METABOLIG-C)
 5. **[BAMtools](http://github.org/pezmaster31/bamtools) (>= v2.4.0)** (only for METABOLIG-C)
 6. **[CoverM](https://github.com/wwood/CoverM)** (only for METABOLIG-C)
-7. **[R](https://www.r-project.org/) (>= 3.6.0)** # (some changes have been made in R 4.x, we suggest to use R 3.x)
+7. **[R](https://www.r-project.org/) (>= 3.6.0, < 4.x)** # (some changes have been made in R 4.x, we suggest to use R 3.x)
 8. **[Diamond](https://github.com/bbuchfink/diamond)**
 9. **[Samtools](https://www.htslib.org)** (only for METABOLIG-C)
 10. **[Bowtie 2](https://github.com/BenLangmead/bowtie2)** (only for METABOLIG-C)
