@@ -175,14 +175,17 @@ The resulted files are placed in the directory `Metabolic_network/`.
 
 **<a name="MN-score_result"></a>• MN-score result (MN-score_result/)**
 
-For MN-score result, the table showing the MN-score (Metabolic Networking score) will be generated ("MN-score_result.txt"). The first column indicates the MN-score for each function. The rest part of the table indicates the contribution percentage of each phylum to the corresponding function. 
+For MN-score result, the table showing the MN-score (Metabolic Networking score) will be generated ("MN-score_result.txt"). An example was given: 
 
-An example was given:
+This MN-score figure was based on a metagenomic dataset of microbial community inhabiting deep-sea hydrothermal vent environment of Guaymas Basin in the Pacific Ocean. It contains 98 MAGs and 1 set of metagenomic reads. After we figured out the functional capacities of the whole community and gene coverage for each function, by using similar methods for studying metabolic interactions, we selected functions that are shared among genomes and summarized their weights within the whole community by adding up their abundances.
+
+In the example figure, the column "MN-score for each function" indicates the functional weights within the whole community. More frequently shared functions and their higher abundances lead to higher MN-scores, which quantitively reflects the function weights in metabolic networks. 
+
+The rest columns indicate the contribution of each phylum to the MN-score. This helps to reflect each phylum's contribution to the function within the whole community. Overall, MN-scores provide a quantitive measure on comparing function weights and microbial group contributions within metabolic networks. 
 <br>
 <img src="https://github.com/AnantharamanLab/METABOLIC/raw/master/MN-score_table_example.jpg" width="80%"><br>
 
 ***Notice:***
-
 If you use metatranscriptomic reads instead of metagenomic reads in METABOLIC-C, gene coverage result will be replaced by transcript coverage [normalized into Reads Per Kilobase of transcript, per Million mapped reads (RPKM)] and all the community analyses were performed based on the transcript coverage instead. A result file of "All_gene_collections_transcript_coverage.txt" will be generated in the output directory in lieu of "All_gene_collections_gene_coverage.txt".
 <br/>
 
