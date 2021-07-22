@@ -198,65 +198,6 @@ Once you've run the bash script, it is not necessary to run Step 2-8 described b
 
 ## <a name="Quick_installation"></a> Quick installation:
 
-### Docker 
-
-(Docker version METABOLIC is suggested by the authors when you have trouble in installing the standalone version METABOLIC)
-
-(*Contributed by [Mr. Tin Ho](https://github.com/tin6150)*)
-
-**1. Starting the Metabolic container via Docker:**
-
- Interactive run (note that content in container are ephemeral. saving kinda work if you use `docker commit ...`: 
-
-```
-cd METABOLIC; mkdir temp; tar xfz ~/Downloads/5_genomes_test.tgz
-docker run -it -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix -v "$PWD":/tmp/home --user=$(id -u):$(id -g)  tin6150/metabolic
-cd /opt/METABOLIC
-perl METABOLIC-G.pl -help
-perl /opt/METABOLIC/METABOLIC-G.pl -in-gn /tmp/home/5_genomes_test/Genome_files -o /tmp/home/metabolic_out
-```
-
- Non interactive, scriptable run: 
-
-```
-docker pull tin6150/metabolic
-docker run  -v "$(pwd)":/tmp/home --entrypoint "perl" tin6150/metabolic /opt/METABOLIC/METABOLIC-G.pl -t 34 -in-gn /tmp/home/5_genomes_test/Genome_files -o /tmp/home/metabolic_out
-# Output will be in ./metabolic_out
-```
-
-**2. Debug runs/tests:**
-
-```
-docker run  -it -v $HOME:/home/tin tin6150/metabolic
-docker exec -it pluto_amp bash                 # additional terminal into existing running container
-
-# testing intermediary container use:
-docker run  -it -v $HOME:/home/tin tin6150/base4metabolic
-docker run  -it -v $HOME:/home/tin tin6150/perl4metabolic
-
-# checking PERL5LIB @INC
-env -i perl -V    # ignores the PERL5LIB env var
-env    perl -V
-# both should return the same output,
-# but if root's env got inherited, clear it with something like export PERL5LIB=''
-```
-
-**3. Database for GTDB-Tk**
-
- GTDB-Tk is needed when running METABOLIC-C. You will need to first set up the GTDB-Tk database as:
-
-```
-GTDBTK_DATA_PATH=/tmp/GTDBTK_DATA
-cd $GTDBTK_DATA_PATH
-wget https://data.ace.uq.edu.au/public/gtdb/data/releases/release89/89.0/gtdbtk_r89_data.tar.gz
-tar xzf gtdbtk_r89_data.tar.gz
-# See https://github.com/Ecogenomics/GTDBTk for links to newer db
-
-docker run  -v /tmp:/tmp --entrypoint "perl" tin6150/metabolic /opt/METABOLIC/METABOLIC-G.pl -t 34 -in-gn /tmp//5_genomes_test/Genome_files -o /tmp/metabolic_out
-```
-More information on Instructions of installing and building Docker version METABOLIC can be found here: https://github.com/AnantharamanLab/METABOLIC/tree/master/container
-<br>
-<br>
 ### Anaconda environment
 
 (*Contributed by [Dr. Daan Speth](https://github.com/dspeth)*)
