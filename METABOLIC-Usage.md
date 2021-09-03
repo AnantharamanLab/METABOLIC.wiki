@@ -16,6 +16,7 @@ perl METABOLIC-C.pl -help
 - **-t [optional]** Defines the number of threads to run the program with (Default: 20)
 - **-m-cutoff [optional]** Defines the fraction of KEGG module steps present to designate a KEGG module as present (Default: 0.75)
 - **-kofam-db [optional]** Defines the use of the full ("full") or reduced ("small") KOfam database by the program (Default: 'full'). "small" KOfam database only contains KOs present in KEGG module, using this setting will significantly reduce hmmsearch running time.
+- **-tax [optional]**  To calculate MW-score contribution of microbial groups at the resolution of which taxonomical level (default: "phylum"; other options: "class", "order", "family", and "genus"). Only required when using METABOLIC-C
 - **-p [optional]** Defines the prodigal method used to annotate ORFs ("meta" or "single")(Default: "meta")
 - **-o [optional]** Defines the output directory to be created by the program (Default: current directory)
 
@@ -91,7 +92,7 @@ perl METABOLIC-C.pl -in-gn [path_to_folder_with_genome_files] -r [path_to_list_o
 | [METABOLIC_Figures/](https://github.com/AnantharamanLab/METABOLIC/wiki/METABOLIC-Usage#METABOLIC_figures) | All figures output from the running of METABOLIC             | X                        | X                        |
 | METABOLIC_Figures_Input/                                     | All input files for R-generated diagrams                     | X                        | X                        |
 | METABOLIC_result_each_spreadsheet/                           | TSV files representing each sheet of the created METABOLIC_result.xlsx file | X                        | X                        |
-| [MN-score_result/](https://github.com/AnantharamanLab/METABOLIC/wiki/METABOLIC-Usage#MN-score_result)                                             | The resulted table for MN-score                              | X                        |                          |
+| [MW-score_result/](https://github.com/AnantharamanLab/METABOLIC/wiki/METABOLIC-Usage#MW-score_result)                                             | The resulted table for MW-score                              | X                        |                          |
 | [METABOLIC_result.xlsx](https://github.com/AnantharamanLab/METABOLIC/wiki/METABOLIC-Usage#METABOLIC_result_table) | The resulting excel file of METABOLIC                        | X                        | X                        |
 
 <br>
@@ -157,33 +158,33 @@ For Sequential transformation diagram, we have summarized and visualized the gen
 
 The resulting files are `Sequential_transformation_01.pdf` and `Sequential_transformation_02.pdf`.
 
-_**Metabolic energy flow diagram**_
+_**Metabolic Sankey diagram**_
 
-  > Generated only by METABOLIC-C.pl is a figure representing energy flow by the community:
+  > Generated only by METABOLIC-C.pl is a figure representing function contribution by the community:
 
-For metabolic energy flow diagram, a Sankey diagram is generated, representing the function fractions that are contributed by various microbial groups in a given community.
+For metabolic Sankey diagram, a Sankey diagram is generated, representing the function fractions that are contributed by various microbial groups in a given community.
 
-The resulting file is `Metabolic_energy_flow.pdf`.
+The resulting file is `Metabolic_Sankey_diagram.pdf`.
 
-_**Metabolic network diagrams**_
+_**Functional network diagrams**_
 
   > Generated only by METABOLIC-C.pl are figures representing metabolic connections between different reactions that are found within the community:
 
-For Metabolic network diagrams, diagrams representing metabolic connections of biogeochemical cycling steps at both phylum level and the whole community level will be generated.
+For Functional network diagrams, diagrams representing metabolic connections of biogeochemical cycling steps at both phylum level and the whole community level will be generated.
 
-The resulted files are placed in the directory `Metabolic_network/`.
+The resulted files are placed in the directory `Functional_network/`.
 
-**<a name="MN-score_result"></a>• MN-score result (MN-score_result/)**
+**<a name="MW-score_result"></a>• MW-score result (MW-score_result/)**
 
-For MN-score result, the table showing the MN-score (Metabolic Networking score) will be generated ("MN-score_result.txt"). An example was given: 
+For MW-score result, the table showing the MW-score (Metabolic Weight score) will be generated ("MW-score_result.txt"). An example was given: 
 
-This MN-score figure was based on a metagenomic dataset of microbial community inhabiting deep-sea hydrothermal vent environment of Guaymas Basin in the Pacific Ocean. It contains 98 MAGs and 1 set of metagenomic reads. After we figured out the functional capacities of the whole community and gene coverage for each function, by using similar methods for studying metabolic interactions, we selected functions that are shared among genomes and summarized their weights within the whole community by adding up their abundances.
+This MW-score figure was based on a metagenomic dataset of microbial community inhabiting deep-sea hydrothermal vent environment of Guaymas Basin in the Pacific Ocean. It contains 98 MAGs and 1 set of metagenomic reads. After we figured out the functional capacities of the whole community and gene coverage for each function, by using similar methods for studying metabolic interactions, we selected functions that are shared among genomes and summarized their weights within the whole community by adding up their abundances.
 
-In the example figure, the column "MN-score for each function" indicates the functional weights within the whole community. More frequently shared functions and their higher abundances lead to higher MN-scores, which quantitively reflects the function weights in metabolic networks. 
+In the example figure, the column "MW-score for each function" indicates the functional weights within the whole community. More frequently shared functions and their higher abundances lead to higher MW-scores, which quantitively reflects the function weights in functional networks. 
 
-The rest columns indicate the contribution of each phylum to the MN-score. This helps to reflect each phylum's contribution to the function within the whole community. Overall, MN-scores provide a quantitive measure on comparing function weights and microbial group contributions within metabolic networks. 
+The rest columns indicate the contribution of each phylum to the MW-score. This helps to reflect each phylum's contribution to the function within the whole community. Overall, MW-scores provide a quantitive measure on comparing function weights and microbial group contributions within functional networks. 
 <br>
-<img src="https://github.com/AnantharamanLab/METABOLIC/raw/master/MN-score_table_example.jpg" width="80%"><br>
+<img src="https://github.com/AnantharamanLab/METABOLIC/raw/master/MW-score_table_example.jpg" width="80%"><br>
 
 ***Notice:***
 If you use metatranscriptomic reads instead of metagenomic reads in METABOLIC-C, gene coverage result will be replaced by transcript coverage [normalized into Reads Per Kilobase of transcript, per Million mapped reads (RPKM)] and all the community analyses were performed based on the transcript coverage instead. A result file of "All_gene_collections_transcript_coverage.txt" will be generated in the output directory in lieu of "All_gene_collections_gene_coverage.txt".
@@ -197,10 +198,12 @@ If you use metatranscriptomic reads instead of metagenomic reads in METABOLIC-C,
 **v4.0 -- Jun 22, 2020 --** <br>
 - METABOLIC now uses an R script to generate METABOLIC_result.xlsx, which fixes issues with the generation of a corrupt METABOLIC_result.xlsx file <br>
 - Test input data now includes both five nucleotide fasta files and one set of paired sequencing reads, allowing all capabilities of both METABOLIC-G.pl and METABOLIC-C.pl to be tested <br>
-- The MN-score table has been provided as one of the results by METABOLIC-C <br>
+- The MW-score table has been provided as one of the results by METABOLIC-C <br>
 - Updated the motif checking step for pmo/amo, dsrE/tusD, dsrH/tusB, and dsrF/tusC <br>
 - Updated the "reads-type" option allowing the use of metatranscriptomic reads to conduct community analysis <br>
 - Updated the script error of assigning module step presence to be the same with module step presence <br>
+- Updated the carbon fixation pathway gene markers
+- Add an option "-tax" to let users get the microbial group contribution to MW-score at different taxonomic levels
 
 **v3.0 -- Feb 18, 2020 --** <br>
 - Provide an option to let the user reduce the size of Kofam Hmm profiles (only use KOs that can be found in Modules) to speed up the calculation <br>
