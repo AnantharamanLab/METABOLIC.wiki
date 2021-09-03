@@ -229,7 +229,7 @@ mkdir /path/to/METABOLIC_running_folder
 cd /path/to/METABOLIC_running_folder
 git clone https://github.com/AnantharamanLab/METABOLIC.git
 ```
-4. Run the setup bash script
+4 Run the setup bash script
 ```
 cd METABOLIC
 bash run_to_setup.sh
