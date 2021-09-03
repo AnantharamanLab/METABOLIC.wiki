@@ -211,6 +211,12 @@ https://github.com/AnantharamanLab/METABOLIC/blob/master/METABOLIC_v4.0_env.yml
 1 Set up the METABOLIC_v4.0 conda environment
 ```
 conda env create -f /path/to/METABOLIC_v4.0_env.yml
+# In the popup after running all the installation in setting up this conda env, it asks you to rewrite the database address of GTDB-Tk;
+
+# Rewrite GTDBTK_DATA_PATH
+# vi /path/to/your/conda/envs/METABOLIC_v4.0/etc/conda/activate.d/gtdbtk.sh
+# change the database PATH to "/path/to/your/databases/GTDBTK_DB"
+# The lastest GTDBTK database file could be found here: https://data.gtdb.ecogenomic.org/releases/latest/auxillary_files/gtdbtk_data.tar.gz
 ```
 2 Activate conda environment
 ```
