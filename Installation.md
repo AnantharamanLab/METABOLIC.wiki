@@ -238,7 +238,7 @@ bash run_to_setup.sh
 
 <br>
 
-**Run by Snakemake (additional)**<br>
+### Run by Snakemake
 (_Contributed by [Dr. Susheel Bhanu Busi](https://github.com/susheelbhanu) in [issue 27](https://github.com/AnantharamanLab/METABOLIC/issues/27#issuecomment-779603408)_)<br>
 The yaml file for the environment setting up: https://github.com/AnantharamanLab/METABOLIC/files/5962517/metabolic_environment.txt (extension needs to be changed from ".txt" to ".yml ")<br>
 <br>
