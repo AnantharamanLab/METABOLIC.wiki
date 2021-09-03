@@ -59,14 +59,13 @@ cpanm Data::Dumper
 &emsp;&emsp;&emsp;&emsp;2. *POSIX*<br />
 &emsp;&emsp;&emsp;&emsp;3. *Getopt::Long*<br />
 &emsp;&emsp;&emsp;&emsp;4. *Statistics::Descriptive*<br />
-&emsp;&emsp;&emsp;&emsp;5. *Array::Split*<br />
-&emsp;&emsp;&emsp;&emsp;6. *Bio::SeqIO*<br />
-&emsp;&emsp;&emsp;&emsp;7. *Bio::Perl*<br />
-&emsp;&emsp;&emsp;&emsp;8. *Bio::Tools::CodonTable*<br />
-&emsp;&emsp;&emsp;&emsp;9. *Carp*<br />
-&emsp;&emsp;&emsp;&emsp;10. *File::Spec*<br />
-&emsp;&emsp;&emsp;&emsp;11. *File::Basename*<br />
-&emsp;&emsp;&emsp;&emsp;12. *Parallel::ForkManager*<br />
+&emsp;&emsp;&emsp;&emsp;5. *Bio::SeqIO*<br />
+&emsp;&emsp;&emsp;&emsp;6. *Bio::Perl*<br />
+&emsp;&emsp;&emsp;&emsp;7. *Bio::Tools::CodonTable*<br />
+&emsp;&emsp;&emsp;&emsp;8. *Carp*<br />
+&emsp;&emsp;&emsp;&emsp;9. *File::Spec*<br />
+&emsp;&emsp;&emsp;&emsp;10. *File::Basename*<br />
+&emsp;&emsp;&emsp;&emsp;11. *Parallel::ForkManager*<br />
 <br/>
 **R Packages:**  
 &emsp;&emsp;To install, open the R command line interface by entering "R" into the command line, and then enter<br />
@@ -203,89 +202,34 @@ rm *.tgz
 
 ### Anaconda environment
 
-(*Contributed by [Dr. Daan Speth](https://github.com/dspeth)*)
+(*Contributed by [Dr. Daan Speth](https://github.com/dspeth)*)<br>
+(The original information could be found in [issue 27](https://github.com/AnantharamanLab/METABOLIC/issues/27), and here I provided a modified version of installation in conda environment)<br>
 
-The coment below highlights the steps that worked to get an anaconda environment set up with all the dependencies required to run METABOLIC in both C and G mode (only dependent programs and Perl and R dependencies). Further down this thread I've posted a yaml file with the specifications for that environment.
-<br>
+The environmental yaml file for setting up a conda environment for METABOLIC v4.0 is provided here:<br>
+https://github.com/AnantharamanLab/METABOLIC/blob/master/METABOLIC_v4.0_env.yml
 
-**Note that this does not install METABOLIC itself but only the dependent environment. It still needs to clone METABOLIC from this repository, the resulting `METABOLIC` directory needs to be put in `$PATH` for the scripts to run. And all the dependent databases (steps 2-8 in Installation instructions) need to be set up too.**
-<br>
+1 Set up the METABOLIC_v4.0 conda environment
+```
+conda env create -f /path/to/METABOLIC_v4.0_env.yml
+```
+2 Activate conda environment
+```
+conda activate METABOLIC_v4.0
+```
+3 Git clone
+```
+# get to the path where you want to set up your METABOLIC_running folder
+mkdir /path/to/METABOLIC_running_folder
+cd /path/to/METABOLIC_running_folder
+git clone https://github.com/AnantharamanLab/METABOLIC.git
+```
+4. Run the setup bash script
+```
+cd METABOLIC
+bash run_to_setup.sh
+```
+**Note that one additional step is required: the shebang line of the two main scripts (`METABOLIC-C.pl` and `METABOLIC-G.pl`) should be edited to match the perl installation in your conda environment (ie: `#! /path/to/conda/env/bin/perl`)**
 
-**One additional step is required: the shebang line of the two main scripts (`METABOLIC-C.pl` and `METABOLIC-G.pl`) should be edited to match the perl installation in your conda environment (ie: `#! /path/to/conda/env/bin/perl`)**
-
-\##############
-Orginal comment:
-
-I spent a bunch of time today getting METABOLIC installed in a conda environment, and I found that the order in which I installed the dependencies mattered for the success of the install. Finally got it working with the list of commands below.
-
-the only actual issue is a dependency missing in the documentation:
-Parallel::Forkmanager
-edit: ah, and ggraph is listed as a dependency twice
-
-Otherwise, I hope this is helpful for people trying to get the software installed
-
-**conda channels I have added (r channel is not needed for the install):**
-
-https://conda.anaconda.org/conda-forge/linux-64<br>
-https://conda.anaconda.org/conda-forge/noarch<br>
-https://conda.anaconda.org/bioconda/linux-64<br>
-https://conda.anaconda.org/bioconda/noarch<br>
-https://repo.anaconda.com/pkgs/main/linux-64<br>
-https://repo.anaconda.com/pkgs/main/noarch<br>
-https://repo.anaconda.com/pkgs/r/linux-64<br>
-https://repo.anaconda.com/pkgs/r/noarch<br>
-
-**create env**
-
-conda create -n metabolic<br>
-conda activate metabolic<br>
-
-**conda install the required tools**
-
-conda install sambamba<br>
-conda install bamtools<br>
-conda install coverm # installs perl 5.32<br>
-conda install gtdbtk<br>
-conda install diamond<br>
-conda install bowtie2<br>
-conda install R=3.6.0<br>
-
-**conda install R dependencies**
-
-conda install r-tidyverse=1.3.0<br>
-conda install r-diagram<br>
-conda install r-ggthemes<br>
-conda install r-ggalluvial<br>
-conda install r-ggraph<br>
-conda install r-openxlsx<br>
-conda install r-pdftools<br>
-
-**conda install perl dependencies**
-
-conda install perl-data-dumper # downgrades perl to 5.26.2<br>
-conda install perl-excel-writer-xlsx<br>
-conda install perl-posix<br>
-conda install perl-getopt-long<br>
-conda install perl-statistics-descriptive<br>
-conda install perl-bioperl<br>
-
-**get the one pesky perl dependency not available through conda**
-
-conda install perl-app-cpanminus<br>
-env PERL5LIB="" PERL_LOCAL_LIB_ROOT="" PERL_MM_OPT="" PERL_MB_OPT="" cpanm Array::Split<br>
-
-**conda install gdown**
-
-conda install gdown
-
-**conda install the perl package to solve the first (and so far only) error**
-
-conda install perl-parallel-forkmanager
-
-(The original information could be found in [issue 27](https://github.com/AnantharamanLab/METABOLIC/issues/27))<br>
-
-**Notice**: According to [Michal Strejcek](https://github.com/strejcem), conda has issues with Perl (Quoted here "Unfortunately, conda has issues with Perl. For example, installation of array::split previously exited with some compilation error. "); and if you are using R 4.x (we suggest to use R 3.x), some small changes need to be done in the script. Here is the link to his solutions to these issues: **https://github.com/AnantharamanLab/METABOLIC/issues/41**. 
-<br>
 <br>
 
 **Run by Snakemake (additional)**<br>
@@ -319,8 +263,8 @@ rule metabolic:
         "perl {params.metabolic}/METABOLIC-C.pl -t {threads} -in-gn $(dirname {input.fa}) -r {input.reads} -o {output} && "
         "date) 2> {log.err} > {log.out}"
 ```
-**Notice**: The Array::Split installation happens after the conda environment is built. Haven't found a way around this yet, but it seems to be working.
-
+**Notice**: The Array::Split installation happens after the conda environment is built. Haven't found a way around this yet, but it seems to be working.<br>
+(**Notice** by METABOLIC author, in the new version of METABOLIC-G and -C, Array::Split is no longer required, and this Perl module was also excluded in the METABOLIC_v4.0 conda yaml file provided by METABOLIC author)
 <br>
 
 [Go Back to the homepage](https://github.com/AnantharamanLab/METABOLIC/wiki)
