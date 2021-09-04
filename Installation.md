@@ -123,7 +123,7 @@ We provide a "run_to_setup.sh" script along with the data downloaded from the Gi
 bash run_to_setup.sh
 ```
 
-Once you've run the bash script, it is not necessary to run Step 2-8 described below.
+Once you've run the bash script, it is not necessary to run Step 2-8 described below. While, it is suggested to run this bash script under supervision, some minor problems might occur during the setup procedure and you could rely on the following Step 2-8 to figure it out.
 
 
 
