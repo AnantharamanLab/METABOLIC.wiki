@@ -21,12 +21,12 @@ perl METABOLIC-C.pl -help
 - **-o [optional]** Defines the output directory to be created by the program (Default: current directory)
 
 1. The directory specified by the "-in-gn" flag should contain nucleotide sequences for your genomes with the file extension ".fasta". If you are supplying amino acid sequences for each genome, these should be contained within a directory and have the file extension ".faa", and you will be using the "-in" option instead. Ensure that the fasta headers of each .fasta or .faa file is unique, and that your file names do not contains spaces (suggest to only use alphanumeric characters and underscores in the file names). If you want to use METABOLIC-C, only "fasta" files are allowed to perform the good analysis.
-2. The "-r" flag allows input of a text file defining the path of metagenomic reads (if running METABOLIC-C). The metagenomic reads refer to the metagenomic read datasets that you used to generate the MAGs. Try to confirm that you are using unzipped fastq files instead of zipped files before you run METABOLIC-C. Sets of paired reads are entered in one line, separated by a ",". A sample for this text file is as follows:
+2. The "-r" flag allows input of a text file defining the path of metagenomic reads (if running METABOLIC-C). The metagenomic reads refer to the metagenomic read datasets that you used to generate the MAGs. Try to confirm that you are using unzipped fastq files instead of zipped files before you run METABOLIC-C. Sets of paired reads are entered in one line, separated by a ",". Note that you should give the absolute path to the read files. A sample for this text file is as follows:
 
 ```
 #Read pairs: 
-SRR3577362_sub_1.fastq,SRR3577362_sub_2.fastq
-SRR3577362_sub2_1.fastq,SRR3577362_sub2_2.fastq
+/path/to/your/reads/file/SRR3577362_sub_1.fastq,/path/to/your/reads/file/SRR3577362_sub_2.fastq
+/path/to/your/reads/file/SRR3577362_sub2_1.fastq,/path/to/your/reads/file/SRR3577362_sub2_2.fastq
 ```
 
 ***Note that the two different sets of paired reads are separated by a line return (new line), and two 			reads in each line are separated by a "," but not " ," or " , " (no spaces before or after comma).***
