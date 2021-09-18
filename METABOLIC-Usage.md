@@ -223,7 +223,9 @@ If you use metatranscriptomic reads instead of metagenomic reads in METABOLIC-C,
 - Updated the "reads-type" option allowing the use of metatranscriptomic reads to conduct community analysis <br>
 - Updated the script error of assigning module step presence to be the same with module step presence <br>
 - Updated the carbon fixation pathway gene markers
-- Add an option "-tax" to let users get the microbial group contribution to MW-score at different taxonomic levels
+- Added an option "-tax" to let users get the microbial group contribution to MW-score at different taxonomic levels
+- Corrected the calculation of metatranscriptome mapping depth file (read numbers of a pair of read files are now calculated as: each fastq file lines / 4 * 2) 
+- Added "METABOLIC-C.2nd_run.pl" for a 2nd METABOLIC-C run to run multiple times METABOLIC-C for the same set of genomes
 
 **v3.0 -- Feb 18, 2020 --** <br>
 - Provide an option to let the user reduce the size of Kofam Hmm profiles (only use KOs that can be found in Modules) to speed up the calculation <br>
