@@ -12,6 +12,7 @@ Wellcome to METABOLIC Wiki page
 * [Dependencies overview](https://github.com/AnantharamanLab/METABOLIC/wiki/Installation#Dependencies_overview) - What are the dependencies to install METABOLIC?
 * [Install instructions](https://github.com/AnantharamanLab/METABOLIC/wiki/Installation#Install_instructions) - What are the steps to properly install METABOLIC?
 * [Quick installation](https://github.com/AnantharamanLab/METABOLIC/wiki/Installation#Quick_installation) - What are the steps to quickly install METABOLIC?
+* [Full installation](https://github.com/AnantharamanLab/METABOLIC/wiki/Installation#Full_installation) - What are the steps to fully install METABOLIC on the server?
 
 # Running METABOLIC
 * [METABOLIC Usage](https://github.com/AnantharamanLab/METABOLIC/wiki/METABOLIC-Usage#Metabolic_usage) - How to run METABOLIC-G and METABOLIC-C?
