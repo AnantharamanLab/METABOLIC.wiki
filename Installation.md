@@ -106,6 +106,87 @@ q()
 
 ## <a name="Install_instructions"></a> Installation instructions:
 
+## <a name="Quick_installation"></a> Quick installation:
+
+### Anaconda environment
+
+(*Contributed by [Dr. Daan Speth](https://github.com/dspeth)*)<br>
+(The original information could be found in [issue 27](https://github.com/AnantharamanLab/METABOLIC/issues/27), and here I provided a modified version of installation in conda environment)<br>
+
+The environmental yaml file for setting up a conda environment for METABOLIC v4.0 is provided here:<br>
+https://github.com/AnantharamanLab/METABOLIC/blob/master/METABOLIC_v4.0_env.yml
+
+1 Set up the METABOLIC_v4.0 conda environment
+```
+conda env create -f /path/to/METABOLIC_v4.0_env.yml
+# In the popup after running all the installation in setting up this conda env, it asks you to rewrite the database address of GTDB-Tk;
+
+# Rewrite GTDBTK_DATA_PATH
+# vi /path/to/your/conda/envs/METABOLIC_v4.0/etc/conda/activate.d/gtdbtk.sh
+# change the database PATH to "/path/to/your/databases/GTDBTK_DB"
+# The lastest GTDBTK database file could be found here: https://data.gtdb.ecogenomic.org/releases/latest/auxillary_files/gtdbtk_data.tar.gz
+```
+2 Activate conda environment
+```
+conda activate METABOLIC_v4.0
+```
+3 Git clone
+```
+# get to the path where you want to set up your METABOLIC_running folder
+mkdir /path/to/METABOLIC_running_folder
+cd /path/to/METABOLIC_running_folder
+git clone https://github.com/AnantharamanLab/METABOLIC.git
+```
+4 Run the setup bash script
+```
+cd METABOLIC
+bash run_to_setup.sh
+```
+**Note that one additional step is required: the shebang line of the two main scripts (`METABOLIC-C.pl` and `METABOLIC-G.pl`) should be edited to match the perl installation in your conda environment (ie: `#! /path/to/conda/env/bin/perl`)**
+
+**Note that an additional conda package was provided at https://anaconda.org/HCC/metabolic (not necessarily being kept up with the most updated version in our GitHub repo, please see the version date).**
+<br>
+
+### Run by Snakemake
+(_Contributed by [Dr. Susheel Bhanu Busi](https://github.com/susheelbhanu) in [issue 27](https://github.com/AnantharamanLab/METABOLIC/issues/27#issuecomment-779603408)_)<br>
+The yaml file for the environment setting up: https://github.com/AnantharamanLab/METABOLIC/files/5962517/metabolic_environment.txt (extension needs to be changed from ".txt" to ".yml ")<br>
+<br>
+METABOLIC can be run in a snakemake workflow as follows (as an example):
+```
+rule metabolic:
+    input:
+        fa="data/GL_R9_GL11_UP_2_O4.2.1.contigs.fasta",
+        reads="data/metabolic_reads.txt"
+    output:
+        directory("metabolic_output")
+    log:
+        out="logs/metabolic.out.log",
+        err="logs/metabolic.err.log"
+    conda:
+        os.path.join(ENV_DIR, "metabolic.yaml") # the same as metabolic_environment.yml
+    params:
+        gtdbtk=config["metabolic"]["db"],
+        metabolic=config["metabolic"]["directory"]
+    threads:
+        config["metabolic"]["threads"]
+    message:
+        "Running metabolic for all ROCK bins"
+    shell:
+        "(date && "
+        "export GTDBTK_DATA_PATH={params.gtdbtk} && "
+        """env PERL5LIB="" PERL_LOCAL_LIB_ROOT="" PERL_MM_OPT="" PERL_MB_OPT="" cpanm Array::Split && """
+        "perl {params.metabolic}/METABOLIC-C.pl -t {threads} -in-gn $(dirname {input.fa}) -r {input.reads} -o {output} && "
+        "date) 2> {log.err} > {log.out}"
+```
+**Notice**: The Array::Split installation happens after the conda environment is built. Haven't found a way around this yet, but it seems to be working.<br>
+(**Notice** by METABOLIC author, in the new version of METABOLIC-G and -C, Array::Split is no longer required, and this Perl module was also excluded in the METABOLIC_v4.0 conda yaml file provided by METABOLIC author)
+<br>
+
+[Go Back to the homepage](https://github.com/AnantharamanLab/METABOLIC/wiki)
+<br>
+
+## <a name="Full_installation"></a> Full installation:
+
 1 Go to where you want the program to be and clone the github repository by using the following command:  
 ```
 git clone https://github.com/AnantharamanLab/METABOLIC.git
@@ -197,82 +278,3 @@ rm *.tgz
 [Go Back to the homepage](https://github.com/AnantharamanLab/METABOLIC/wiki)
 <br>
 <br>
-
-## <a name="Quick_installation"></a> Quick installation:
-
-### Anaconda environment
-
-(*Contributed by [Dr. Daan Speth](https://github.com/dspeth)*)<br>
-(The original information could be found in [issue 27](https://github.com/AnantharamanLab/METABOLIC/issues/27), and here I provided a modified version of installation in conda environment)<br>
-
-The environmental yaml file for setting up a conda environment for METABOLIC v4.0 is provided here:<br>
-https://github.com/AnantharamanLab/METABOLIC/blob/master/METABOLIC_v4.0_env.yml
-
-1 Set up the METABOLIC_v4.0 conda environment
-```
-conda env create -f /path/to/METABOLIC_v4.0_env.yml
-# In the popup after running all the installation in setting up this conda env, it asks you to rewrite the database address of GTDB-Tk;
-
-# Rewrite GTDBTK_DATA_PATH
-# vi /path/to/your/conda/envs/METABOLIC_v4.0/etc/conda/activate.d/gtdbtk.sh
-# change the database PATH to "/path/to/your/databases/GTDBTK_DB"
-# The lastest GTDBTK database file could be found here: https://data.gtdb.ecogenomic.org/releases/latest/auxillary_files/gtdbtk_data.tar.gz
-```
-2 Activate conda environment
-```
-conda activate METABOLIC_v4.0
-```
-3 Git clone
-```
-# get to the path where you want to set up your METABOLIC_running folder
-mkdir /path/to/METABOLIC_running_folder
-cd /path/to/METABOLIC_running_folder
-git clone https://github.com/AnantharamanLab/METABOLIC.git
-```
-4 Run the setup bash script
-```
-cd METABOLIC
-bash run_to_setup.sh
-```
-**Note that one additional step is required: the shebang line of the two main scripts (`METABOLIC-C.pl` and `METABOLIC-G.pl`) should be edited to match the perl installation in your conda environment (ie: `#! /path/to/conda/env/bin/perl`)**
-
-**Note that an additional conda package was provided at https://anaconda.org/HCC/metabolic (not necessarily being kept up with the most updated version in our GitHub repo, please see the version date).**
-
-<br>
-
-### Run by Snakemake
-(_Contributed by [Dr. Susheel Bhanu Busi](https://github.com/susheelbhanu) in [issue 27](https://github.com/AnantharamanLab/METABOLIC/issues/27#issuecomment-779603408)_)<br>
-The yaml file for the environment setting up: https://github.com/AnantharamanLab/METABOLIC/files/5962517/metabolic_environment.txt (extension needs to be changed from ".txt" to ".yml ")<br>
-<br>
-METABOLIC can be run in a snakemake workflow as follows (as an example):
-```
-rule metabolic:
-    input:
-        fa="data/GL_R9_GL11_UP_2_O4.2.1.contigs.fasta",
-        reads="data/metabolic_reads.txt"
-    output:
-        directory("metabolic_output")
-    log:
-        out="logs/metabolic.out.log",
-        err="logs/metabolic.err.log"
-    conda:
-        os.path.join(ENV_DIR, "metabolic.yaml") # the same as metabolic_environment.yml
-    params:
-        gtdbtk=config["metabolic"]["db"],
-        metabolic=config["metabolic"]["directory"]
-    threads:
-        config["metabolic"]["threads"]
-    message:
-        "Running metabolic for all ROCK bins"
-    shell:
-        "(date && "
-        "export GTDBTK_DATA_PATH={params.gtdbtk} && "
-        """env PERL5LIB="" PERL_LOCAL_LIB_ROOT="" PERL_MM_OPT="" PERL_MB_OPT="" cpanm Array::Split && """
-        "perl {params.metabolic}/METABOLIC-C.pl -t {threads} -in-gn $(dirname {input.fa}) -r {input.reads} -o {output} && "
-        "date) 2> {log.err} > {log.out}"
-```
-**Notice**: The Array::Split installation happens after the conda environment is built. Haven't found a way around this yet, but it seems to be working.<br>
-(**Notice** by METABOLIC author, in the new version of METABOLIC-G and -C, Array::Split is no longer required, and this Perl module was also excluded in the METABOLIC_v4.0 conda yaml file provided by METABOLIC author)
-<br>
-
-[Go Back to the homepage](https://github.com/AnantharamanLab/METABOLIC/wiki)
