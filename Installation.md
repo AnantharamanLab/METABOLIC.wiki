@@ -144,7 +144,7 @@ git clone https://github.com/AnantharamanLab/METABOLIC.git
 cd METABOLIC
 bash run_to_setup.sh
 ```
-**Note that one additional step is required: the shebang line of the two main scripts (`METABOLIC-C.pl` and `METABOLIC-G.pl`) should be edited to match the perl installation in your conda environment (ie: `#! /path/to/conda/env/bin/perl`)**
+**Note that the shebang "#!/usr/bin/env perl" has been used to find the first "perl" executable in the list of $PATH (which is the default perl in your conda environment, you can call "which perl" to find and see the default perl)**
 
 **Note that an additional conda package was provided at https://anaconda.org/HCC/metabolic (not necessarily being kept up with the most updated version in our GitHub repo, please see the version date).**
 <br>
