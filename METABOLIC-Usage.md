@@ -236,6 +236,8 @@ If you use metatranscriptomic reads instead of metagenomic reads in METABOLIC-C,
 - Added "METABOLIC-C.2nd_run.pl" for a 2nd METABOLIC-C run to run multiple times METABOLIC-C for the same set of genomes
 - Added "-st" ("-sequencing-type") option for alternative long reads mapping in METABOLIC-C. 
 - Added total execution time for both METABOLIC-G and METABOLIC-C
+- Added "METABOLIC_log.log" in the result folder to record stdout and stderr
+- Change the shebang line to "#!/usr/bin/env perl" to use conda env perl if installed by conda installaton method
 
 **v3.0 -- Feb 18, 2020 --** <br>
 - Provide an option to let the user reduce the size of Kofam Hmm profiles (only use KOs that can be found in Modules) to speed up the calculation <br>
