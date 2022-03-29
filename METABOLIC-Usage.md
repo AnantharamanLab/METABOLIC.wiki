@@ -238,6 +238,7 @@ If you use metatranscriptomic reads instead of metagenomic reads in METABOLIC-C,
 - Added total execution time for both METABOLIC-G and METABOLIC-C
 - Added "METABOLIC_log.log" in the result folder to record stdout and stderr
 - Change the shebang line to "#!/usr/bin/env perl" to use conda env perl if installed by conda installaton method
+- Update the As metabolizing genes templates (and MW-score and pathway txt files) and HMMs in "METABOLIC_template_and_database.tgz" and "METABOLIC_hmm_db.tgz"
 
 **v3.0 -- Feb 18, 2020 --** <br>
 - Provide an option to let the user reduce the size of Kofam Hmm profiles (only use KOs that can be found in Modules) to speed up the calculation <br>
