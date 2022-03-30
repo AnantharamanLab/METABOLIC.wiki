@@ -238,8 +238,10 @@ If you use metatranscriptomic reads instead of metagenomic reads in METABOLIC-C,
 - Added total execution time for both METABOLIC-G and METABOLIC-C
 - Added "METABOLIC_log.log" in the result folder to record stdout and stderr
 - Change the shebang line to "#!/usr/bin/env perl" to use conda env perl if installed by conda installaton method
-- Update the As metabolizing genes templates (and MW-score and pathway txt files) and HMMs in "METABOLIC_template_and_database.tgz" and "METABOLIC_hmm_db.tgz" (The As metabolizing gene HMM files were copied from GitHub deposits: https://github.com/ShadeLab/PAPER_Dunivin_meta_arsenic/tree/master/gene_targeted_assembly/gene_resource and Publication: BMC Biol
+- Update the As metabolizing gene templates (and MW-score and pathway txt files) and HMMs in "METABOLIC_template_and_database.tgz" and "METABOLIC_hmm_db.tgz" (The As metabolizing gene HMM files were copied from GitHub deposits: https://github.com/ShadeLab/PAPER_Dunivin_meta_arsenic/tree/master/gene_targeted_assembly/gene_resource and Publication: BMC Biol
 . 2019 May 30;17(1):45. doi: 10.1186/s12915-019-0661-5 from Ashley Shade's group, MSU)
+- Update the Fe/Mn oxidizing and reducing gene templates (and MW-score and pathway txt files) and HMMs in "METABOLIC_template_and_database.tgz" and "METABOLIC_hmm_db.tgz" (The Iron oxidizing and reducing gene HMM files were copied from GitHub deposits: https://github.com/Arkadiy-Garber/FeGenie and Publication: Front Microbiol
+. 2020 Jan 31;11:37. doi: 10.3389/fmicb.2020.00037. eCollection 2020. by Arkadiy I Garber and Nancy Merino)
 
 **v3.0 -- Feb 18, 2020 --** <br>
 - Provide an option to let the user reduce the size of Kofam Hmm profiles (only use KOs that can be found in Modules) to speed up the calculation <br>
