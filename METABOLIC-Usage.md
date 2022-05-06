@@ -38,6 +38,8 @@ perl METABOLIC-C.pl -help
 /path/to/your/reads/file/Nanopore_1st_run.fastq
 /path/to/your/reads/file/Nanopore_2nd_run.fastq
 ```
+4. Note that hmmsearch and hmmscan (in the dbCAN2 processing step) will normally take a very small memory load, while when running parallelly with a high CPU thread number, the aggregated memory demand can be very high and potentially cause problems to the server. It was suggested that using 40 cores will eat up 1TB of RAM. One can take this as a standard to customize your settings of thread number.
+
 <br>
 
 #### Running Test Data:
