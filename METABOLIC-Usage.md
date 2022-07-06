@@ -17,7 +17,7 @@ perl METABOLIC-C.pl -help
 - **-t [optional]** Defines the number of threads to run the program with (Default: 20)
 - **-m-cutoff [optional]** Defines the fraction of KEGG module steps present to designate a KEGG module as present (Default: 0.75)
 - **-kofam-db [optional]** Defines the use of the full ("full") or reduced ("small") KOfam database by the program (Default: 'full'). "small" KOfam database only contains KOs present in KEGG module, using this setting will significantly reduce hmmsearch running time.
-- **-tax [optional]**  To calculate MW-score contribution of microbial groups at the resolution of which taxonomical level (default: "phylum"; other options: "class", "order", "family", and "genus"). Only required when using METABOLIC-C
+- **-tax [optional]**  To calculate MW-score contribution of microbial groups at the resolution of which taxonomical level (default: "phylum"; other options: "class", "order", "family", "genus", and "species"). Only required when using METABOLIC-C
 - **-p [optional]** Defines the prodigal method used to annotate ORFs ("meta" or "single")(Default: "meta")
 - **-o [optional]** Defines the output directory to be created by the program (Default: current directory)
 
