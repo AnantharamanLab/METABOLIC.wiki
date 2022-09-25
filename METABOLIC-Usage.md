@@ -245,6 +245,7 @@ If you use metatranscriptomic reads instead of metagenomic reads in METABOLIC-C,
 - Update the Fe/Mn oxidizing and reducing gene templates (and MW-score and pathway txt files) and HMMs in "METABOLIC_template_and_database.tgz" and "METABOLIC_hmm_db.tgz" (The Iron oxidizing and reducing gene HMM files were copied from GitHub deposits: https://github.com/Arkadiy-Garber/FeGenie and Publication: Front Microbiol
 . 2020 Jan 31;11:37. doi: 10.3389/fmicb.2020.00037. eCollection 2020. by Arkadiy I Garber and Nancy Merino)
 - Add "iron oxidation" step to both the biogeochemical cycling diagram and MN-score; Use "ndh2" and "DFE_450 and DFE_464" as the markers to represent the corresponding whole gene operons for iron reduction assignment
+- correct cellulase HMM from "K01779" to "K01179 and K20542" in "hmm_table_template.txt" within METABOLIC_template_and_database.tgz
 
 **v3.0 -- Feb 18, 2020 --** <br>
 - Provide an option to let the user reduce the size of Kofam Hmm profiles (only use KOs that can be found in Modules) to speed up the calculation <br>
