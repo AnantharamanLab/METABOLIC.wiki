@@ -249,6 +249,7 @@ If you use metatranscriptomic reads instead of metagenomic reads in METABOLIC-C,
 - Change "gtdbtk.ar122.summary.tsv" to "gtdbtk.ar53.summary.tsv" in METABOLIC-C.pl to meet the change of the new version of GTDB-Tk (v2.1.0+)
 - Add "bin" option to "-tax" to allow to get MW-score at the taxonomical level of MAG itself
 - Update the KEGG module part by using the most updated K00002.keg information (Jun 12, 2023 version); the METABOLIC-G and -C scripts are updated too. the module steps are curated by using the k-string (based on the Boolean expression)
+- Update the gtdbtk command in METABOLIC-C.pl and METABOLIC-C.2nd_run.pl by adding the "--skip_ani_screen" option for GTDB-Tk (v2.3.2). Updated on Dec 8, 2023.
 
 **v3.0 -- Feb 18, 2020 --** <br>
 - Provide an option to let the user reduce the size of Kofam Hmm profiles (only use KOs that can be found in Modules) to speed up the calculation <br>
